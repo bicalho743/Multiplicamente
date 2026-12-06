@@ -56,8 +56,9 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - **Google Play — conta em risco (usuário):** a conta "Candeia Tecs" e todos os apps saem do Play em 28/12/2026 se a
   forma de pagamento não for verificada. Há também um "problema urgente" no perfil de pagamentos (aviso de 30/11) e a
   declaração de status de comerciante (prazo 01/02/2027). Só o Solano pode resolver (dados de pagamento).
-- **Ficha do Google Play:** descrição completa reescrita em 06/12 e salva como **rascunho** no Play Console (ainda não
-  enviada para revisão). Texto em `marketing/loja/ficha_google_play.md`: grátis = tabuadas 2 a 6 nas 4 operações;
+- **Ficha do Google Play:** descrição completa reescrita em 06/12. Está em "Visão geral da publicação" como 1 mudança
+  pronta, mas o envio para revisão parou no aviso "Declaração incompleta de status de comerciante". Falta o Solano
+  preencher a declaração (ou clicar em "Continuar mesmo assim" → "Ignorar problema") e enviar. Texto em `marketing/loja/ficha_google_play.md`: grátis = tabuadas 2 a 6 nas 4 operações;
   Premium = 7 a 10, 180 criaturas. Saíram "1 a 5 grátis", "sem anúncios" como vantagem paga e "sem compras surpresa".
 - **Versão no Play:** produção está na 1.0.28 (já com Billing 8.0.0). O aviso "Billing < 8" do Console deve vir de
   uma versão antiga em outra faixa. Falta enviar a 1.0.29 (.aab gerado no PC); usar o "O que há de novo" do mesmo arquivo.
