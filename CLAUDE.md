@@ -63,8 +63,8 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
     `multiplicamente_keystore`, calcula o versionCode pelo último do Play e envia para Produção como **rascunho**.
     Faltam 2 coisas do Solano antes do primeiro uso: (1) chave de upload NOVA gerada em 09/12 em
     `C:\PROJETOS DIGITAIS\Chaves Privadas\multiplicamente-upload\` (jks, `upload_certificate.pem` e senhas no
-    LEIA-ME; nunca no repositório). Falta o Solano: pedir "Solicitar redefinição" da chave de upload em Play Console →
-    Assinatura de apps enviando o .pem (o Google leva ~2 dias) e subir o .jks no Codemagic como
+    LEIA-ME; nunca no repositório). Redefinição pedida em 09/12: a chave nova vale a partir de **11/12/2026 20:13**
+    (antes disso o Play recusa .aab assinado com ela). Falta o Solano subir o .jks no Codemagic como
     `multiplicamente_keystore` (alias `multiplicamente-upload`); (2) a conta de serviço do Google
     Cloud com acesso ao app no Play Console, com o JSON salvo no Codemagic como `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS`
     (grupo `google_play`). Depois, junto com a 1.0.30, trocar a descrição da ficha pela versão "2 e 3 grátis".
