@@ -52,7 +52,12 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Nunca envie para revisão nem publique sem o usuário pedir.
 - Google Play ainda não configurado para envio automático.
 
-## Onde paramos (06/12/2026)
+## Onde paramos (09/12/2026)
+- **Diagnóstico de vendas (09/12, Play Console, últimos 28 dias):** 7,04 mil impressões → 101 aquisições → 65
+  primeiros acessos → **4 aparelhos retidos em 7 dias**. 1 compra real (24/11, R$ 9,99, processada), então o
+  faturamento funciona. Gargalo: retenção, não preço. A oferta só aparece depois de vencer 2→6 em sequência, e a
+  primeira tela é o ano de nascimento (parentGate) antes de mostrar o que o Premium tem. A ficha nova foi enviada e
+  estava "em análise".
 - **Google Play — conta em risco (usuário):** a conta "Candeia Tecs" e todos os apps saem do Play em 28/12/2026 se a
   forma de pagamento não for verificada. Há também um "problema urgente" no perfil de pagamentos (aviso de 30/11) e a
   declaração de status de comerciante (prazo 01/02/2027). Só o Solano pode resolver (dados de pagamento).
