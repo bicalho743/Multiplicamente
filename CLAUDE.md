@@ -64,7 +64,11 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
     Faltam 2 coisas do Solano antes do primeiro uso: (1) chave de upload NOVA gerada em 09/12 em
     `C:\PROJETOS DIGITAIS\Chaves Privadas\multiplicamente-upload\` (jks, `upload_certificate.pem` e senhas no
     LEIA-ME; nunca no repositório). Redefinição pedida em 09/12: a chave nova vale a partir de **11/12/2026 20:13**
-    (antes disso o Play recusa .aab assinado com ela). Falta o Solano subir o .jks no Codemagic como
+    (antes disso o Play recusa .aab assinado com ela). Conferido em 09/12: keystore `multiplicamente_keystore` e
+    variável `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS` (grupo google_play, secreta) já estão no Codemagic, MAS nenhuma
+    conta de serviço do Play Console tem acesso ao MultiplicaMente (a nova não aparece em Usuários e permissões;
+    a `eas-play-submit` só tem o Agenda MEI). Falta convidar o e-mail da conta cujo JSON foi colado.
+    Itens originais: subir o .jks no Codemagic como
     `multiplicamente_keystore` (alias `multiplicamente-upload`); (2) a conta de serviço do Google
     Cloud com acesso ao app no Play Console, com o JSON salvo no Codemagic como `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS`
     (grupo `google_play`). Depois, junto com a 1.0.30, trocar a descrição da ficha pela versão "2 e 3 grátis".
