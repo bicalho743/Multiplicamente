@@ -53,6 +53,14 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Google Play ainda não configurado para envio automático.
 
 ## Onde paramos (09/12/2026)
+- **Versão 1.0.30 (commit 904ad91):** só as tabuadas 2 e 3 são grátis; Premium = 4 a 10. Perfis que já tinham estrela
+  no 4, 5 ou 6 continuam com 2 a 6 (`legacyFree6()` em `www/index.html`). A tela do Premium abre direto; o ano de
+  nascimento só é pedido em "Desbloquear" e "Restaurar compra". Testado no navegador.
+  - iOS: build 13 do Codemagic disparado em 09/12 (workflow ios-app-store) → TestFlight. Depois: criar a versão 1.0.30
+    no App Store Connect, colar a descrição e as "Novidades" de `marketing/appstore/textos.md` e enviar para revisão.
+  - Android: falta o Solano gerar o .aab no PC (`npx cap sync android` + Android Studio → Generate Signed Bundle com
+    `multiplicamente.jks`), subir em Produção com o "O que há de novo" de `marketing/loja/ficha_google_play.md` e,
+    junto, trocar a descrição da ficha pela versão "2 e 3 grátis" do mesmo arquivo.
 - **Diagnóstico de vendas (09/12, Play Console, últimos 28 dias):** 7,04 mil impressões → 101 aquisições → 65
   primeiros acessos → **4 aparelhos retidos em 7 dias**. 1 compra real (24/11, R$ 9,99, processada), então o
   faturamento funciona. Gargalo: retenção, não preço. A oferta só aparece depois de vencer 2→6 em sequência, e a
