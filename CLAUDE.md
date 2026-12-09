@@ -61,9 +61,11 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   - iOS: o build 13 compilou e estava em "Publishing" (enviando ao TestFlight) às 09/12; conferir se terminou.
   - Android: workflow `android-play` criado no `codemagic.yaml` (commit 79af5c3): assina com o keystore
     `multiplicamente_keystore`, calcula o versionCode pelo último do Play e envia para Produção como **rascunho**.
-    Faltam 2 coisas do Solano antes do primeiro uso: (1) a chave de upload — `multiplicamente.jks` não está neste PC
-    nem no Codemagic; se não existir mais, gerar uma nova e pedir "Solicitar redefinição" em Play Console → Integridade
-    do app → Assinatura de apps (o app usa Play App Signing; o Google leva ~2 dias); (2) a conta de serviço do Google
+    Faltam 2 coisas do Solano antes do primeiro uso: (1) chave de upload NOVA gerada em 09/12 em
+    `C:\PROJETOS DIGITAIS\Chaves Privadas\multiplicamente-upload\` (jks, `upload_certificate.pem` e senhas no
+    LEIA-ME; nunca no repositório). Falta o Solano: pedir "Solicitar redefinição" da chave de upload em Play Console →
+    Assinatura de apps enviando o .pem (o Google leva ~2 dias) e subir o .jks no Codemagic como
+    `multiplicamente_keystore` (alias `multiplicamente-upload`); (2) a conta de serviço do Google
     Cloud com acesso ao app no Play Console, com o JSON salvo no Codemagic como `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS`
     (grupo `google_play`). Depois, junto com a 1.0.30, trocar a descrição da ficha pela versão "2 e 3 grátis".
 - **Diagnóstico de vendas (09/12, Play Console, últimos 28 dias):** 7,04 mil impressões → 101 aquisições → 65
