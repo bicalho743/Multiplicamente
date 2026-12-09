@@ -48,7 +48,15 @@ SEGURO PARA CRIANÇAS
 • Conta na nuvem opcional, só se o responsável quiser sincronizar
 
 GRÁTIS PARA COMEÇAR
-As tabuadas do 2 ao 6 são grátis. O Premium libera as tabuadas do 7 ao 10 em todas as operações, com pagamento único: sem assinatura.
+As tabuadas do 2 e do 3 são grátis, em todas as operações. O Premium libera as tabuadas do 4 ao 10 em todas as operações, com pagamento único: sem assinatura. A compra é feita só por um adulto, com verificação para pais.
+```
+
+## Novidades desta versão (1.0.30)
+
+```
+• Nova tela do Premium: a criança mostra para um adulto tudo o que vai ganhar, e a verificação para pais aparece só na hora de comprar.
+• As tabuadas do 2 e do 3 são grátis; o Premium libera do 4 ao 10. Quem já jogou as tabuadas do 4 ao 6 continua com elas liberadas.
+• Correções e melhorias.
 ```
 
 ## Palavras-chave (até 100 caracteres, separadas por vírgula, sem espaço)

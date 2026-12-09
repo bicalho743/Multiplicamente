@@ -1,7 +1,8 @@
 # Ficha do Google Play — Tabuada: Multiplicamente
 
-Atualizada em 06/12/2026. Fonte da verdade do que é grátis/Premium: `www/index.html`
-(`FREE_TABLES = [2,3,4,5,6]`, `PREMIUM_TABLES = [7,8,9,10]`, 180 criaturas, 4 operações).
+Atualizada em 09/12/2026 para a versão 1.0.30. Fonte da verdade do que é grátis/Premium: `www/index.html`
+(`FREE_TABLES = [2,3]`, `PREMIUM_TABLES = [4..10]`, 180 criaturas, 4 operações; perfis que já tinham
+estrela no 4–6 continuam com 2 a 6). Só publicar esta ficha junto com a 1.0.30.
 
 ## Nome do app (30)
 Tabuada: Multiplicamente
@@ -18,7 +19,7 @@ Ideal para crianças de 7 a 12 anos, do 2º ao 5º ano do ensino fundamental.
 ━━━━━━━━━━━━━━━━━━━━━━
 🆓 GRÁTIS PARA SEMPRE
 ━━━━━━━━━━━━━━━━━━━━━━
-✅ Tabuadas do 2 ao 6 completas
+✅ Tabuadas do 2 e do 3 completas
 ✅ Nas 4 operações: multiplicação, divisão, adição e subtração
 ✅ Velocidades de sem tempo até 2 segundos por conta
 ✅ Desafio Misto, missões do dia e recordes
@@ -28,7 +29,7 @@ Ideal para crianças de 7 a 12 anos, do 2º ao 5º ano do ensino fundamental.
 ━━━━━━━━━━━━━━━━━━━━━━
 👑 PREMIUM — R$ 9,99, pagamento único
 ━━━━━━━━━━━━━━━━━━━━━━
-✅ Tabuadas do 7, 8, 9 e 10, as mais difíceis
+✅ Tabuadas do 4 ao 10, até as mais difíceis
 ✅ Também na divisão, adição e subtração
 ✅ As 180 criaturas colecionáveis, em 5 coleções
 ✅ Vale para todos os perfis do aparelho
@@ -57,9 +58,9 @@ Desenvolvido no Brasil, em português, para crianças brasileiras.
 
 Baixe grátis e comece pela tabuada do 2! 🚀
 
-## O que há de novo (500) — usar na próxima versão enviada ao Google Play
+## O que há de novo (500) — versão 1.0.30
 
-• A tabuada do 6 agora é grátis: do 2 ao 6, nas 4 operações.
-• Restaurar compra: o Premium volta ao reinstalar o app ou trocar de aparelho.
-• O Premium vale para todos os perfis do aparelho.
-• Correções e melhorias de estabilidade.
+• Nova tela do Premium: a criança mostra para um adulto tudo o que vai ganhar; a verificação para pais aparece só na hora de comprar.
+• As tabuadas do 2 e do 3 são grátis; o Premium libera do 4 ao 10. Quem já jogou do 4 ao 6 continua com elas liberadas.
+• Restaurar compra e Premium para todos os perfis do aparelho.
+• Correções e melhorias.
