@@ -44,6 +44,50 @@ workflows:
         auth: integration
         submit_to_testflight: true
 
+  # Android: gera o .aab assinado e envia ao Google Play (como o "eas submit" dos apps Expo).
+  # Antes de rodar, no site do Codemagic:
+  #   1. Settings → Code signing identities → Android keystores: enviar a chave de upload
+  #      com o reference name "multiplicamente_keystore".
+  #   2. App → Environment variables: grupo "google_play" com a variável secreta
+  #      GCLOUD_SERVICE_ACCOUNT_CREDENTIALS (JSON da conta de serviço com acesso ao app no Play Console).
+  # Envia para Produção como rascunho: a liberação final é feita no Play Console.
+  android-play:
+    name: MultiplicaMente Android (Google Play)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      android_signing:
+        - multiplicamente_keystore
+      groups:
+        - google_play
+      vars:
+        PACKAGE_NAME: com.solano.multiplicamente
+      node: 22
+      java: 21
+    triggering:
+      events: []   # roda só quando você clicar em "Start new build"
+    scripts:
+      - name: Instalar dependências
+        script: npm ci --legacy-peer-deps
+      - name: Copiar o app (www) para o projeto Android
+        script: npx cap sync android
+      - name: Número da versão (versionCode maior que o último do Google Play)
+        script: |
+          LATEST=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME" --tracks production,beta,alpha,internal || echo 0)
+          CURRENT=$(grep -o 'versionCode [0-9]*' android/app/build.gradle | grep -o '[0-9]*')
+          NEXT=$(( LATEST + 1 )); [ "$CURRENT" -gt "$NEXT" ] && NEXT=$CURRENT
+          echo "versionCode: $NEXT"
+          sed -i '' "s/versionCode [0-9]*/versionCode $NEXT/" android/app/build.gradle
+      - name: Gerar o .aab assinado
+        script: cd android && ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: production
+        submit_as_draft: true
+
   # Preenche no App Store Connect o que a revisão exige (privacidade, categoria,
   # direitos de conteúdo, compilação e contato). Não compila e não envia para revisão.
   # O telefone de contato é passado ao iniciar: variável REVIEW_CONTACT_PHONE.
