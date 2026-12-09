@@ -50,7 +50,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 
 ## Regras
 - Nunca envie para revisão nem publique sem o usuário pedir.
-- Google Play ainda não configurado para envio automático.
+- Google Play: workflow `android-play` envia para Produção como rascunho; o envio para revisão é do Solano.
 
 ## Onde paramos (09/12/2026)
 - **Versão 1.0.30 (commit 904ad91):** só as tabuadas 2 e 3 são grátis; Premium = 4 a 10. Perfis que já tinham estrela
@@ -68,6 +68,12 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
     variável `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS` (grupo google_play, secreta) já estão no Codemagic. O JSON é o da
     conta `eas-play-submit@play-publisher-514514` (a mesma do EAS), que ganhou acesso ao MultiplicaMente em 09/12
     (permissões padrão, incluindo produção). **Tudo pronto: a partir de 11/12 20:13 é só rodar o workflow android-play.**
+    Teste em 09/12 (build #2 android-play, commit d89bf6b): leu o versionCode 28 do Play, gerou e assinou o .aab 1.0.30
+    (30) e o Play recusou só por "upload certificate ... not yet valid because it has been recently reset" (esperado).
+    Corrigido no teste: `gradlew` sem permissão de execução e o `--tracks` que juntava as faixas num nome só.
+  - iOS build 13: compilou e chegou ao App Store Connect, mas o envio ao TestFlight externo falhou por falta das
+    "Informações de teste" (e-mail de feedback e nome/sobrenome/telefone/e-mail do contato da revisão beta) em
+    https://appstoreconnect.apple.com/apps/6833585676/testflight/test-info. O build existe e pode ser usado na versão 1.0.30.
     Itens originais: subir o .jks no Codemagic como
     `multiplicamente_keystore` (alias `multiplicamente-upload`); (2) a conta de serviço do Google
     Cloud com acesso ao app no Play Console, com o JSON salvo no Codemagic como `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS`
@@ -90,5 +96,5 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   o vídeo, a conta de demonstração e reenviar (ver "Situação da revisão"). Conferir no App Store Connect se mudou algo.
 - **Contato:** site e política de privacidade com `contato@candeiatec.com.br` desde 19/11 (saiu o e-mail pessoal).
 - **Ícone:** o da capa do WhatsApp da Candeia Tec é o `AppIcon-512@2x.png` do iOS (o Android tem moldura interna).
-- **Google Play:** envio ainda manual; falta o workflow `android-play` e o keystore no Codemagic.
+- **Google Play:** envio automático pelo workflow `android-play` (pronto; chave nova vale a partir de 11/12 20:13).
 - **Plano de marketing 2027:** PDF guardado no Hub (Candeia_Tec › Marketing), não neste repositório.
