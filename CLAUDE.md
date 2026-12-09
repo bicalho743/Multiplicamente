@@ -65,9 +65,9 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
     `C:\PROJETOS DIGITAIS\Chaves Privadas\multiplicamente-upload\` (jks, `upload_certificate.pem` e senhas no
     LEIA-ME; nunca no repositório). Redefinição pedida em 09/12: a chave nova vale a partir de **11/12/2026 20:13**
     (antes disso o Play recusa .aab assinado com ela). Conferido em 09/12: keystore `multiplicamente_keystore` e
-    variável `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS` (grupo google_play, secreta) já estão no Codemagic, MAS nenhuma
-    conta de serviço do Play Console tem acesso ao MultiplicaMente (a nova não aparece em Usuários e permissões;
-    a `eas-play-submit` só tem o Agenda MEI). Falta convidar o e-mail da conta cujo JSON foi colado.
+    variável `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS` (grupo google_play, secreta) já estão no Codemagic. O JSON é o da
+    conta `eas-play-submit@play-publisher-514514` (a mesma do EAS), que ganhou acesso ao MultiplicaMente em 09/12
+    (permissões padrão, incluindo produção). **Tudo pronto: a partir de 11/12 20:13 é só rodar o workflow android-play.**
     Itens originais: subir o .jks no Codemagic como
     `multiplicamente_keystore` (alias `multiplicamente-upload`); (2) a conta de serviço do Google
     Cloud com acesso ao app no Play Console, com o JSON salvo no Codemagic como `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS`
