@@ -73,13 +73,16 @@ workflows:
         script: npx cap sync android
       - name: Número da versão (versionCode maior que o último do Google Play)
         script: |
-          LATEST=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME" --tracks production,beta,alpha,internal || echo 0)
+          # Sem --tracks: consulta todas as faixas do app (produção, testes etc.)
+          LATEST=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME" 2>/dev/null | tail -1)
+          case "$LATEST" in ''|*[!0-9]*) LATEST=0 ;; esac
+          echo "Último versionCode no Google Play: $LATEST"
           CURRENT=$(grep -o 'versionCode [0-9]*' android/app/build.gradle | grep -o '[0-9]*')
           NEXT=$(( LATEST + 1 )); [ "$CURRENT" -gt "$NEXT" ] && NEXT=$CURRENT
           echo "versionCode: $NEXT"
           sed -i '' "s/versionCode [0-9]*/versionCode $NEXT/" android/app/build.gradle
       - name: Gerar o .aab assinado
-        script: cd android && ./gradlew bundleRelease
+        script: cd android && chmod +x gradlew && ./gradlew bundleRelease
     artifacts:
       - android/app/build/outputs/bundle/release/*.aab
     publishing:
