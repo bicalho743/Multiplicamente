@@ -58,9 +58,14 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   nascimento só é pedido em "Desbloquear" e "Restaurar compra". Testado no navegador.
   - iOS: build 13 do Codemagic disparado em 09/12 (workflow ios-app-store) → TestFlight. Depois: criar a versão 1.0.30
     no App Store Connect, colar a descrição e as "Novidades" de `marketing/appstore/textos.md` e enviar para revisão.
-  - Android: falta o Solano gerar o .aab no PC (`npx cap sync android` + Android Studio → Generate Signed Bundle com
-    `multiplicamente.jks`), subir em Produção com o "O que há de novo" de `marketing/loja/ficha_google_play.md` e,
-    junto, trocar a descrição da ficha pela versão "2 e 3 grátis" do mesmo arquivo.
+  - iOS: o build 13 compilou e estava em "Publishing" (enviando ao TestFlight) às 09/12; conferir se terminou.
+  - Android: workflow `android-play` criado no `codemagic.yaml` (commit 79af5c3): assina com o keystore
+    `multiplicamente_keystore`, calcula o versionCode pelo último do Play e envia para Produção como **rascunho**.
+    Faltam 2 coisas do Solano antes do primeiro uso: (1) a chave de upload — `multiplicamente.jks` não está neste PC
+    nem no Codemagic; se não existir mais, gerar uma nova e pedir "Solicitar redefinição" em Play Console → Integridade
+    do app → Assinatura de apps (o app usa Play App Signing; o Google leva ~2 dias); (2) a conta de serviço do Google
+    Cloud com acesso ao app no Play Console, com o JSON salvo no Codemagic como `GCLOUD_SERVICE_ACCOUNT_CREDENTIALS`
+    (grupo `google_play`). Depois, junto com a 1.0.30, trocar a descrição da ficha pela versão "2 e 3 grátis".
 - **Diagnóstico de vendas (09/12, Play Console, últimos 28 dias):** 7,04 mil impressões → 101 aquisições → 65
   primeiros acessos → **4 aparelhos retidos em 7 dias**. 1 compra real (24/11, R$ 9,99, processada), então o
   faturamento funciona. Gargalo: retenção, não preço. A oferta só aparece depois de vencer 2→6 em sequência, e a
