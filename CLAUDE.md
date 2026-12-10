@@ -71,6 +71,8 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
     Teste em 09/12 (build #2 android-play, commit d89bf6b): leu o versionCode 28 do Play, gerou e assinou o .aab 1.0.30
     (30) e o Play recusou só por "upload certificate ... not yet valid because it has been recently reset" (esperado).
     Corrigido no teste: `gradlew` sem permissão de execução e o `--tracks` que juntava as faixas num nome só.
+    Reenvio agendado em 10/12 07:37 (build #3, commit bf82d12): todas as etapas passaram (versionCode 28 → 30, .aab 1.0.30
+    assinado); o Publishing falhou de novo só por "upload certificate ... not yet valid" (esperado). Rodar depois de 11/12 20:13.
   - iOS build 13: compilou e chegou ao App Store Connect, mas o envio ao TestFlight externo falhou por falta das
     "Informações de teste" (e-mail de feedback e nome/sobrenome/telefone/e-mail do contato da revisão beta) em
     https://appstoreconnect.apple.com/apps/6833585676/testflight/test-info. O build existe e pode ser usado na versão 1.0.30.
