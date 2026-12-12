@@ -53,6 +53,10 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Google Play: workflow `android-play` envia para Produção como rascunho; o envio para revisão é do Solano.
 
 ## Onde paramos (12/12/2026)
+- **12/12 — Android 1.0.30 no Play:** workflow android-play rodou com sucesso (build 6b1d3da2dbc5e115447930db). A versão
+  1.0.30 (versionCode 30) está na faixa **Produção como rascunho**. Falta o Solano: abrir o rascunho no Play Console, colar
+  o "O que há de novo" de `marketing/loja/ficha_google_play.md`, trocar a descrição da ficha (2 e 3 grátis) e enviar
+  para revisão.
 - **12/12:** textos "2 ao 6 grátis" trocados por "2 e 3 grátis / Premium 4 ao 10" no site (`index.html`, GitHub Pages),
   nas notas da revisão da Apple (`scripts/asc_preparar_revisao.py`, `marketing/appstore/preenchimento_app_store_connect.md`).
   A ficha do Google Play publicada ainda diz 2 a 6: falta colar a descrição e a breve descrição de
