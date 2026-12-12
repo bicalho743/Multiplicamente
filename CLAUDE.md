@@ -52,7 +52,12 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Nunca envie para revisão nem publique sem o usuário pedir.
 - Google Play: workflow `android-play` envia para Produção como rascunho; o envio para revisão é do Solano.
 
-## Onde paramos (09/12/2026)
+## Onde paramos (12/12/2026)
+- **12/12:** textos "2 ao 6 grátis" trocados por "2 e 3 grátis / Premium 4 ao 10" no site (`index.html`, GitHub Pages),
+  nas notas da revisão da Apple (`scripts/asc_preparar_revisao.py`, `marketing/appstore/preenchimento_app_store_connect.md`).
+  A ficha do Google Play publicada ainda diz 2 a 6: falta colar a descrição e a breve descrição de
+  `marketing/loja/ficha_google_play.md` no Play Console (o Chrome estava com a conta do Solano desconectada).
+  JSON da conta de serviço do Play movido de Downloads para `C:\PROJETOS DIGITAIS\Chaves Privadas\google-play-service-account\`.
 - **Versão 1.0.30 (commit 904ad91):** só as tabuadas 2 e 3 são grátis; Premium = 4 a 10. Perfis que já tinham estrela
   no 4, 5 ou 6 continuam com 2 a 6 (`legacyFree6()` em `www/index.html`). A tela do Premium abre direto; o ano de
   nascimento só é pedido em "Desbloquear" e "Restaurar compra". Testado no navegador.
@@ -90,8 +95,8 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   declaração de status de comerciante (prazo 01/02/2027). Só o Solano pode resolver (dados de pagamento).
 - **Ficha do Google Play:** descrição completa reescrita em 06/12. Está em "Visão geral da publicação" como 1 mudança
   pronta, mas o envio para revisão parou no aviso "Declaração incompleta de status de comerciante". Falta o Solano
-  preencher a declaração (ou clicar em "Continuar mesmo assim" → "Ignorar problema") e enviar. Texto em `marketing/loja/ficha_google_play.md`: grátis = tabuadas 2 a 6 nas 4 operações;
-  Premium = 7 a 10, 180 criaturas. Saíram "1 a 5 grátis", "sem anúncios" como vantagem paga e "sem compras surpresa".
+  preencher a declaração (ou clicar em "Continuar mesmo assim" → "Ignorar problema") e enviar. Texto em `marketing/loja/ficha_google_play.md`: grátis = tabuadas 2 e 3 nas 4 operações
+  (desde a 1.0.30); Premium = 4 a 10, 180 criaturas. Saíram "1 a 5 grátis", "sem anúncios" como vantagem paga e "sem compras surpresa".
 - **Versão no Play:** produção está na 1.0.28 (já com Billing 8.0.0). O aviso "Billing < 8" do Console deve vir de
   uma versão antiga em outra faixa. Falta enviar a 1.0.29 (.aab gerado no PC); usar o "O que há de novo" do mesmo arquivo.
 - **Revisão da Apple (Guideline 2.1):** a resposta está pronta em `marketing/appstore/resposta_revisao_2_1.md`; falta
