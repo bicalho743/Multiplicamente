@@ -54,13 +54,12 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 
 ## Onde paramos (12/12/2026)
 - **12/12 — Android 1.0.30 no Play:** workflow android-play rodou com sucesso (build 6b1d3da2dbc5e115447930db). A versão
-  1.0.30 (versionCode 30) está na faixa **Produção como rascunho**. Falta o Solano: abrir o rascunho no Play Console, colar
-  o "O que há de novo" de `marketing/loja/ficha_google_play.md`, trocar a descrição da ficha (2 e 3 grátis) e enviar
-  para revisão.
+  1.0.30 (versionCode 30) está na faixa **Produção como rascunho**. Em 12/12 o Claude salvou (como rascunho) as notas
+  da versão pt-BR e a descrição completa nova da ficha (2 e 3 grátis, Premium 4 ao 10), pelo Chrome "Browser 2"
+  (perfil com a conta do Solano; o "Browser 1" está em outra conta Google). **Falta só o Solano enviar para revisão**
+  (Visão geral da publicação → Enviar mudanças para revisão).
 - **12/12:** textos "2 ao 6 grátis" trocados por "2 e 3 grátis / Premium 4 ao 10" no site (`index.html`, GitHub Pages),
   nas notas da revisão da Apple (`scripts/asc_preparar_revisao.py`, `marketing/appstore/preenchimento_app_store_connect.md`).
-  A ficha do Google Play publicada ainda diz 2 a 6: falta colar a descrição e a breve descrição de
-  `marketing/loja/ficha_google_play.md` no Play Console (o Chrome estava com a conta do Solano desconectada).
   JSON da conta de serviço do Play movido de Downloads para `C:\PROJETOS DIGITAIS\Chaves Privadas\google-play-service-account\`.
 - **Versão 1.0.30 (commit 904ad91):** só as tabuadas 2 e 3 são grátis; Premium = 4 a 10. Perfis que já tinham estrela
   no 4, 5 ou 6 continuam com 2 a 6 (`legacyFree6()` em `www/index.html`). A tela do Premium abre direto; o ano de
