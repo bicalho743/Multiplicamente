@@ -45,7 +45,25 @@ workflows:
             echo "Faltam as variáveis da integração MultiplicaMente ASC"; exit 1
           fi
           mkdir -p ~/.appstoreconnect/private_keys
-          echo "$APP_STORE_CONNECT_PRIVATE_KEY" > ~/.appstoreconnect/private_keys/AuthKey_$APP_STORE_CONNECT_KEY_IDENTIFIER.p8
+          # A chave pode vir com "\n" literal ou sem cabeçalho: normaliza para um .p8 válido (sem mostrar a chave)
+          python3 - <<'PY'
+          import os, re
+          k = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip().strip('"').strip("'")
+          k = k.replace("\\n", "\n").replace("\r", "")
+          if "BEGIN" not in k:
+              import base64
+              try:
+                  d = base64.b64decode("".join(k.split())).decode()
+                  if "BEGIN" in d: k = d
+              except Exception: pass
+          body = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", k)
+          body = "".join(body.split())
+          lines = [body[i:i+64] for i in range(0, len(body), 64)]
+          pem = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n"
+          path = os.path.expanduser("~/.appstoreconnect/private_keys/AuthKey_%s.p8" % os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"])
+          open(path, "w").write(pem)
+          print("Chave .p8 escrita:", len(lines), "linhas de base64; tinha cabeçalho:", "BEGIN" in k)
+          PY
           VERSION=$(grep -m1 -o 'MARKETING_VERSION = [0-9.]*' ios/App/App.xcodeproj/project.pbxproj | awk '{print $3}')
           IPA=$(ls build/ios/ipa/*.ipa | head -1)
           echo "Enviando $IPA (versão $VERSION, build $BUILD_NUMBER)"
