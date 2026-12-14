@@ -36,47 +36,16 @@ workflows:
           xcode-project build-ipa \
             --project "ios/App/App.xcodeproj" \
             --scheme "App"
-      # Envio próprio: o altool do Xcode 27 não acha o app pelo bundle id
-      # ("Unable to find Apple ID for Bundle ID", build 14), então informamos o id do app (6833585676).
-      - name: Enviar ao App Store Connect
-        script: |
-          set -e
-          if [ -z "$APP_STORE_CONNECT_PRIVATE_KEY" ] || [ -z "$APP_STORE_CONNECT_KEY_IDENTIFIER" ] || [ -z "$APP_STORE_CONNECT_ISSUER_ID" ]; then
-            echo "Faltam as variáveis da integração MultiplicaMente ASC"; exit 1
-          fi
-          mkdir -p ~/.appstoreconnect/private_keys
-          # A chave pode vir com "\n" literal ou sem cabeçalho: normaliza para um .p8 válido (sem mostrar a chave)
-          python3 - <<'PY'
-          import os, re
-          k = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip().strip('"').strip("'")
-          k = k.replace("\\n", "\n").replace("\r", "")
-          if "BEGIN" not in k:
-              import base64
-              try:
-                  d = base64.b64decode("".join(k.split())).decode()
-                  if "BEGIN" in d: k = d
-              except Exception: pass
-          body = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", k)
-          body = "".join(body.split())
-          lines = [body[i:i+64] for i in range(0, len(body), 64)]
-          pem = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n"
-          path = os.path.expanduser("~/.appstoreconnect/private_keys/AuthKey_%s.p8" % os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"])
-          open(path, "w").write(pem)
-          print("Chave .p8 escrita:", len(lines), "linhas de base64; tinha cabeçalho:", "BEGIN" in k)
-          PY
-          VERSION=$(grep -m1 -o 'MARKETING_VERSION = [0-9.]*' ios/App/App.xcodeproj/project.pbxproj | awk '{print $3}')
-          IPA=$(ls build/ios/ipa/*.ipa | head -1)
-          echo "Enviando $IPA (versão $VERSION, build $BUILD_NUMBER)"
-          xcrun altool --upload-package "$IPA" --type ios \
-            --apple-id 6833585676 \
-            --bundle-id com.solano.multiplicamente \
-            --bundle-version "$BUILD_NUMBER" \
-            --bundle-short-version-string "$VERSION" \
-            --apiKey "$APP_STORE_CONNECT_KEY_IDENTIFIER" \
-            --apiIssuer "$APP_STORE_CONNECT_ISSUER_ID"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+    # Envio pelo próprio Codemagic (funcionou no build 13). O envio manual com a chave da integração não
+    # funciona (a variável não traz a chave .p8 de verdade; builds 15 e 16). Sem TestFlight externo:
+    # ele exige as "Informações de teste" preenchidas no App Store Connect.
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
 
   # Android: gera o .aab assinado e envia ao Google Play (como o "eas submit" dos apps Expo).
   # Antes de rodar, no site do Codemagic:
