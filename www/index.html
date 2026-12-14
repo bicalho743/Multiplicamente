@@ -738,6 +738,10 @@ body:not(.ios) .ios-only{display:none!important;}
 .coru.sm{width:44px;height:44px;margin:0;flex-shrink:0;animation-duration:3s;}
 .coru.lg{width:140px;height:140px;}
 .coru.happy{animation:coruHop .55s ease-in-out infinite alternate;}
+.coru-mk{display:block;margin:0 auto;width:110px;height:110px;}
+.coru-mk.sm{width:44px;height:44px;margin:0;flex-shrink:0;}
+.coru-mk.lg{width:140px;height:140px;}
+.coru-mk.wait{position:absolute;visibility:hidden;pointer-events:none;}
 @keyframes coruBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
 @keyframes coruHop{from{transform:translateY(0) scale(1)}to{transform:translateY(-12px) scale(1.05)}}
 .coru-say{background:var(--bg-card);border:2.5px solid var(--green);border-radius:14px;padding:.55rem .8rem;margin:.4rem auto .8rem;font-weight:800;font-size:.9rem;color:var(--dark);text-align:center;max-width:300px;position:relative;}
@@ -819,7 +823,7 @@ body:not(.ios) .ios-only{display:none!important;}
 <!-- STORY MODAL -->
 <div class="modal-ov" id="mStory">
   <div class="modal-sheet">
-    <img class="coru" src="img/corujao.webp" alt="Corujão">
+    <img class="coru" data-anim="parado" src="img/corujao.webp" alt="Corujão">
     <div class="sheet-title">A Missão do Corujão!</div>
     <div style="background:var(--green-bg);border:2px solid var(--green);border-radius:var(--r);padding:.8rem;margin-bottom:.9rem;font-size:.88rem;font-weight:700;color:var(--green-sh);line-height:1.7;">
       🌳 Era uma vez um Corujão mágico que guardava as criaturas da Floresta dos Números...<br><br>
@@ -947,7 +951,7 @@ body:not(.ios) .ios-only{display:none!important;}
   <div class="tab-panel active" id="tabMissions">
     <!-- Meta do dia (com o Corujão) -->
     <div class="goal-card" id="goalCard" onclick="openStreak()">
-      <img class="coru sm" src="img/corujao.webp" alt="">
+      <img class="coru sm" data-anim="parado" src="img/corujao.webp" alt="">
       <div class="goal-txt"><div class="goal-t" id="goalT">Meta de hoje: 1 fase</div><div class="goal-bar"><div class="goal-fill" id="goalFill" style="width:0%"></div></div></div>
       <div class="goal-fire" id="goalFire">🔥 0</div>
     </div>
@@ -1174,7 +1178,7 @@ body:not(.ios) .ios-only{display:none!important;}
 <!-- Subjects key -->
 <div class="modal-ov" id="mBreak">
   <div class="modal-sheet">
-    <img class="coru" src="img/corujao.webp" alt="Corujão">
+    <img class="coru" data-anim="parado" src="img/corujao.webp" alt="Corujão">
     <div class="sheet-title">Pausa rápida!</div>
     <div class="coru-say" id="breakSay">Você está na metade! Continue! 💪</div>
     <button class="btn btn-green" onclick="closeModal('mBreak');renderQ()">CONTINUAR ⚡</button>
@@ -1218,7 +1222,7 @@ body:not(.ios) .ios-only{display:none!important;}
 </div>
 <div class="modal-ov" id="mLose">
   <div class="modal-sheet">
-    <img class="coru" src="img/corujao.webp" alt="Corujão">
+    <img class="coru" data-anim="incentiva" src="img/corujao.webp" alt="Corujão">
     <div class="sheet-title" style="color:var(--red-sh);">Quase lá!</div>
     <div class="coru-say" id="loseSay">Errar faz parte de aprender. Vamos de novo?</div>
     <div class="sheet-sub">Você ganhou <strong id="loseGems" style="color:var(--green);">0 💎</strong> pelo esforço!</div>
@@ -1230,7 +1234,7 @@ body:not(.ios) .ios-only{display:none!important;}
 <!-- OFENSIVA + META DO DIA -->
 <div class="modal-ov" id="mStreak">
   <div class="modal-sheet">
-    <img class="coru" src="img/corujao.webp" alt="Corujão">
+    <img class="coru" data-anim="parado" src="img/corujao.webp" alt="Corujão">
     <div class="stk-big" id="stkBig">🔥 0</div>
     <div class="stk-sub" id="stkSub">dias seguidos</div>
     <div class="coru-say" id="stkSay">Jogue 1 fase por dia para a ofensiva crescer!</div>
@@ -1250,7 +1254,7 @@ body:not(.ios) .ios-only{display:none!important;}
 <!-- Comemoração: marco de ofensiva, meta cumprida ou protetor usado -->
 <div class="modal-ov" id="mCelebrate">
   <div class="modal-sheet">
-    <img class="coru lg happy" src="img/corujao.webp" alt="Corujão">
+    <img class="coru lg happy" data-anim="comemora" src="img/corujao.webp" alt="Corujão">
     <div class="sheet-title" id="celTitle">🔥 7 dias seguidos!</div>
     <div class="coru-say" id="celSay">Que orgulho! Você está criando um superpoder.</div>
     <div class="rewards-row" id="celRew"></div>
@@ -1260,7 +1264,7 @@ body:not(.ios) .ios-only{display:none!important;}
 <!-- Tabuada Premium: treino grátis -->
 <div class="modal-ov" id="mPractice">
   <div class="modal-sheet">
-    <img class="coru" src="img/corujao.webp" alt="Corujão">
+    <img class="coru" data-anim="parado" src="img/corujao.webp" alt="Corujão">
     <div class="sheet-title" id="pracTitle">Tabuada do 7</div>
     <div class="coru-say" id="pracSay">Esta fase é do Premium, mas você pode treinar com o Corujão!</div>
     <button class="btn btn-green" id="pracGo" onclick="startPracticeFromModal()">🏋️ Treinar grátis</button>
@@ -1399,6 +1403,7 @@ body:not(.ios) .ios-only{display:none!important;}
   </div>
 </div>
 
+<script src="vendor/masko-player.js" defer></script>
 <script>
 // Loja do aparelho: Google Play (Android) ou App Store (iPhone/iPad)
 const IS_IOS = !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()==='ios');
@@ -2272,7 +2277,7 @@ function renderGoal(){
   set('goalT', done ? '✅ Meta de hoje cumprida!' : `Meta de hoje: ${n}/${t} ${t===1?'fase':'fases'}`);
   const f=document.getElementById('goalFill'); if(f) f.style.width=Math.round(n/t*100)+'%';
   set('goalFire','🔥 '+st+((P.freezes||0)?' 🛡️':''));
-  const c=document.getElementById('goalCard'); if(c) c.classList.toggle('done',done);
+  const c=document.getElementById('goalCard'); if(c){ c.classList.toggle('done',done); const im=c.querySelector('img.coru'); if(im) coruAnimate(im); }
 }
 function openStreak(){ if(!P) return; renderStreakModal(); openModal('mStreak'); }
 function renderStreakModal(){
@@ -2815,10 +2820,24 @@ function renderDash(){
   renderLeaderboard();
   renderWeeklyChart();
 }
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id!=='sHome')document.querySelectorAll('#sHome img.coru[data-anim]').forEach(coruStop)}
+// ── CORUJÃO ANIMADO (Masko player; os vídeos ficam dentro do app, em img/anim) ──
+// Mostra a imagem parada até o vídeo começar; se algo falhar, a imagem continua.
+function coruAnimate(img){
+  if(!window.MaskoPlayer || img._mk || !img.dataset.anim) return;
+  const k=img.dataset.anim, box=document.createElement('div');
+  box.className='coru-mk wait'+(img.classList.contains('sm')?' sm':'')+(img.classList.contains('lg')?' lg':'');
+  img.after(box);
+  let h; try{ h=MaskoPlayer.mount(box,{clip:{webm:`img/anim/corujao-${k}.webm`,hevc:`img/anim/corujao-${k}.mov`},sound:false}); }catch(e){ box.remove(); return; }
+  img._mk={h,box};
+  const ready=()=>{ if(img._mk&&img._mk.box===box){ box.classList.remove('wait'); img.style.display='none'; } };
+  h.on('pose',ready); h.on('clip',ready);
+  h.on('error',()=>coruStop(img));
+}
+function coruStop(img){ const mk=img._mk; if(!mk) return; img._mk=null; try{ mk.h.destroy(); }catch(e){} mk.box.remove(); img.style.display=''; }
 function goHome(){clearInterval(tIv);clearTimeout(autoT);renderHome();show('sHome');document.querySelectorAll('.htab').forEach((t,i)=>t.classList.toggle('active',i===0));document.querySelectorAll('.tab-panel').forEach((p,i)=>p.classList.toggle('active',i===0))}
-function openModal(id){document.getElementById(id).classList.add('open')}
-function closeModal(id){document.getElementById(id).classList.remove('open')}
+function openModal(id){const m=document.getElementById(id);m.classList.add('open');m.querySelectorAll('img.coru[data-anim]').forEach(coruAnimate)}
+function closeModal(id){const m=document.getElementById(id);m.classList.remove('open');m.querySelectorAll('img.coru[data-anim]').forEach(coruStop)}
 function flash(txt,type){const ov=document.getElementById('fbFlash'),t=document.getElementById('fbTxt');const long=txt.length>14;t.textContent=txt;t.className='fb-txt fb-'+type+(long?' fb-long':'');ov.style.animationDuration=long?'2.2s':'';ov.classList.remove('show');void ov.offsetWidth;ov.classList.add('show');clearTimeout(flash._t);flash._t=setTimeout(()=>ov.classList.remove('show'),long?2200:900)}
 function confetti(){const c=['#58CC02','#1CB0F6','#FF4B4B','#FFC800','#CE82FF'];for(let i=0;i<45;i++){const d=document.createElement('div');d.className='cft';d.style.left=Math.random()*100+'%';d.style.top='-10px';d.style.background=c[~~(Math.random()*c.length)];d.style.animationDelay=(Math.random()*.6)+'s';d.style.animationDuration=(1.5+Math.random()*1.5)+'s';d.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(d);setTimeout(()=>d.remove(),3e3)}}
 // ── OFFLINE DETECTION ─────────────────────────────────────

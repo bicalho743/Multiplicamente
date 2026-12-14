@@ -62,9 +62,12 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   Testado no navegador (`.claude/launch.json` → app-www). Notas da versão em `marketing/loja/ficha_google_play.md` e
   `marketing/appstore/textos.md`. Falta: rodar `android-play` e `ios-app-store` no Codemagic e testar no celular
   (notificação de verdade só aparece no app instalado).
-- **Masko (masko.ai):** mascote "Corujão" criado em 14/12 no projeto MultiplicaMente (id 58f8335b-2bc1-4882-885a-bdf6d8286323),
-  a partir do ícone do app; pose "Acenando" pronta. Saldo ficou em US$ 0,50: animar custa a partir de US$ 1,25, então
-  para a coruja animada o Solano precisa comprar créditos em masko.ai/billing (a partir de US$ 10).
+- **Masko (masko.ai):** mascote "Corujão" (id 58f8335b-2bc1-4882-885a-bdf6d8286323, projeto MultiplicaMente), feito a
+  partir do ícone. Pose "Acenando" + 3 animações de 5 s (US$ 1,25 cada): "Parado feliz", "Comemorando", "Incentivando".
+  No app: vídeos em `www/img/anim/corujao-{parado,comemora,incentiva}.{webm,mov}` (320 px; webm para Android, mov/HEVC
+  para iPhone) tocados pelo Masko player (`www/vendor/masko-player.js`, script sem build). `img.coru[data-anim]` mostra
+  a imagem parada até o vídeo começar; os modais montam/desmontam o vídeo ao abrir/fechar (`coruAnimate`/`coruStop`).
+  Testado no Chrome; no iPhone ainda não (HEVC). Saldo Masko depois disso: US$ 6,75.
 
 ## Onde paramos (12/12/2026)
 - **12/12 — Android 1.0.30 no Play:** workflow android-play rodou com sucesso (build 6b1d3da2dbc5e115447930db). A versão
