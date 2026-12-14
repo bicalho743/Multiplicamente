@@ -53,6 +53,17 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Google Play: workflow `android-play` envia para Produção como rascunho; o envio para revisão é do Solano.
 
 ## Onde paramos (14/12/2026)
+- **14/12 noite — iOS configurado para a equipe da Tâmara (Claude, Chrome "Browser 3" = perfil da Tâmara):**
+  - FSNSY7UUHF é o **Team ID** da equipe TAMARA CAVALCANTE (não é chave). Issuer ID 7b704493-011d-4bbf-9e4f-eaa464fd4c97.
+  - Codemagic → Developer Portal: chave nova **"Tamara ASC"** (Key ID YZ2B845DKY, a "EAS Submit Enxoval", Gerente de
+    apps; .p8 em Chaves Privadas, enviado pelo Solano). A "MultiplicaMente ASC" (VAW43SB9SJ, equipe Solano Bicalho)
+    continua lá, sem uso aqui.
+  - Code signing identities: certificado **tamara_distribution** (Apple Distribution, id YWWC2HGLM2 no portal, vence
+    14/12/2027) e perfil **tamara_multiplicamente_app_store** ("MultiplicaMente App Store Codemagic" no portal, vence
+    14/12/2027).
+  - `codemagic.yaml` (commit 7a5ca2c): `ios-app-store` e `asc-preparar-revisao` usam "Tamara ASC"; `ios_signing` aponta
+    para esse perfil e certificado; saiu o `--apple-id`. iOS build **#19** (6b20610c6ec480f3788ed22c) disparado.
+  - Outros apps (Meu Studio, Planner, Enxoval, Agenda MEI, Minha Diária) ainda usam "MultiplicaMente ASC" nos yaml deles.
 - **14/12 noite — conferido pelo Claude:**
   - **Codemagic: a chave NÃO foi trocada ainda.** Em Settings → Integrations → Developer Portal → Manage keys há só
     "MultiplicaMente ASC (Key: VAW43SB9SJ)", a chave antiga. A chave nova da Tâmara (FSNSY7UUHF, Issuer
