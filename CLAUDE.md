@@ -53,6 +53,23 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Google Play: workflow `android-play` envia para Produção como rascunho; o envio para revisão é do Solano.
 
 ## Onde paramos (14/12/2026)
+- **14/12 noite — conferido pelo Claude:**
+  - **Codemagic: a chave NÃO foi trocada ainda.** Em Settings → Integrations → Developer Portal → Manage keys há só
+    "MultiplicaMente ASC (Key: VAW43SB9SJ)", a chave antiga. A chave nova da Tâmara (FSNSY7UUHF, Issuer
+    7b704493-011d-4bbf-9e4f-eaa464fd4c97) não está lá, e o arquivo `AuthKey_FSNSY7UUHF.p8` não está em
+    `C:\PROJETOS DIGITAIS\Chaves Privadas\` (lá só há HC8957DQAD, YZ2B845DKY e a SubscriptionKey F9BALN8HPW).
+    O Claude não digita nem envia chaves: o Solano precisa colocar a chave (Manage keys → apagar a antiga → "Add
+    another key" com o nome "MultiplicaMente ASC", Issuer ID, Key ID FSNSY7UUHF e o .p8).
+  - Depois disso (Claude): Code signing identities → iOS certificates → "Generate certificate" (nome
+    `tamara_distribution`, tipo Apple Distribution, chave "MultiplicaMente ASC"); depois iOS provisioning profiles →
+    buscar/criar o perfil App Store de com.solano.multiplicamente; tirar o `--apple-id` se não for mais preciso; rodar
+    `ios-app-store`; escolher o build na versão 1.0.31 do App Store Connect. Hoje existe só o certificado
+    `multiplicamente_distribution` (equipe Solano Bicalho, vence 11/11/2027), que não serve para a equipe da Tâmara.
+  - **Google Play:** o rascunho da Produção tinha o .aab 31 mas ainda com nome "1.0.30" e notas da 1.0.30. Trocado para
+    nome **1.0.31** e as notas da 1.0.31 (pt-BR) e **salvo como rascunho**. A "Visão geral da publicação" mostra só as
+    **2 mudanças da ficha** (descrição completa e capturas do telefone): a versão em rascunho só entra ali depois de
+    "Avançar" → "Salvar" na tela da versão. Para mandar tudo junto: Testar e lançar → Produção → Editar versão →
+    Avançar → Salvar → Visão geral da publicação → "Enviar 3 mudanças para revisão". Nada foi enviado.
 - **14/12 (sessão da nuvem): TELAS NOVAS DAS LOJAS** (6 telas reais do `www/` tiradas por script que joga 5 fases
   sozinho: jornada, pergunta com combo, meta do dia, coleção, recordes, relatório dos pais; Corujão na 1 e na 4).
   Arquivos e script em `marketing/2026-12-telas-loja/`; arte pelo gerador do planner-app
