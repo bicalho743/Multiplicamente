@@ -64,10 +64,14 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   - iOS build #18 (6b2010d86ec480f3788ea8e9) também falhou, agora com a resposta da Apple: "'6833585676' is not a
     valid ID" (409). Ou seja, **a chave da API da integração não enxerga mais o app**. No App Store Connect do Chrome
     "Browser 2" (solanobicalho@yahoo.com.br, equipe "Candeia Bicalho", só 1 equipe) a lista de apps mostra apenas
-    "Agenda MEI" e "Minha Diária"; o MultiplicaMente não aparece e a página do app 6833585676 dá erro. **Parar de
-    disparar builds iOS** até o Solano descobrir em qual conta Apple o MultiplicaMente está (outra conta de
-    desenvolvedor? acesso do usuário limitado a alguns apps? app transferido?) e, se for outra conta, criar nela uma
-    chave de API e trocar a integração "MultiplicaMente ASC" no Codemagic. O .ipa 1.0.31 compila (artefato do #18).
+    "Agenda MEI" e "Minha Diária"; o MultiplicaMente não aparece e a página do app 6833585676 dá erro.
+  - **Causa (Solano, 14/12): todos os apps da Apple estão agora na conta/equipe da Tamara (TAMARA CAVALCANTE).**
+    A chave da integração "MultiplicaMente ASC" é da equipe antiga, e o login solanobicalho@yahoo.com.br não tem mais
+    a equipe da Tamara no menu. Falta (Solano/Tamara): criar uma chave de API na equipe da Tamara (Usuários e acesso →
+    Integrações → App Store Connect API → Chaves da equipe, acesso "Gerente de apps"/App Manager), guardar o .p8 em
+    `C:\PROJETOS DIGITAIS\Chaves Privadas\` e trocar a chave da integração no Codemagic. Depois o Claude ajusta a
+    assinatura (certificado e perfil novos da equipe da Tamara, gerados pela chave) e roda o build de novo.
+    Isso vale para TODOS os apps: todos os `codemagic.yaml` usam a integração "MultiplicaMente ASC".
   Chave da API do Codemagic: o Solano vai salvar em `C:\PROJETOS DIGITAIS\Chaves Privadas\codemagic\` (nunca no repo).
 - **14/12 — Versão 1.0.31 (no código, ainda não compilada nem enviada):** ideias do Duolingo aplicadas em `www/index.html`:
   lembrete diário para os pais (plugin `@capacitor/local-notifications`, liga em Config → Lembrete diário, passa pela
