@@ -61,8 +61,13 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
     integração): a variável `APP_STORE_CONNECT_PRIVATE_KEY` não traz uma chave .p8 válida → não usar esse caminho.
   - Correção atual (commit ffb7a4a): voltou o `publishing.app_store_connect` (auth integration, sem TestFlight
     externo) + `APP_STORE_CONNECT_ALTOOL_ADDITIONAL_ARGUMENTS: "--apple-id 6833585676"` nas vars do workflow.
-    iOS build #18 (6b2010d86ec480f3788ea8e9) na fila para testar. Se der certo: criar a versão 1.0.31 no App Store
-    Connect e enviar para revisão (Solano).
+  - iOS build #18 (6b2010d86ec480f3788ea8e9) também falhou, agora com a resposta da Apple: "'6833585676' is not a
+    valid ID" (409). Ou seja, **a chave da API da integração não enxerga mais o app**. No App Store Connect do Chrome
+    "Browser 2" (solanobicalho@yahoo.com.br, equipe "Candeia Bicalho", só 1 equipe) a lista de apps mostra apenas
+    "Agenda MEI" e "Minha Diária"; o MultiplicaMente não aparece e a página do app 6833585676 dá erro. **Parar de
+    disparar builds iOS** até o Solano descobrir em qual conta Apple o MultiplicaMente está (outra conta de
+    desenvolvedor? acesso do usuário limitado a alguns apps? app transferido?) e, se for outra conta, criar nela uma
+    chave de API e trocar a integração "MultiplicaMente ASC" no Codemagic. O .ipa 1.0.31 compila (artefato do #18).
   Chave da API do Codemagic: o Solano vai salvar em `C:\PROJETOS DIGITAIS\Chaves Privadas\codemagic\` (nunca no repo).
 - **14/12 — Versão 1.0.31 (no código, ainda não compilada nem enviada):** ideias do Duolingo aplicadas em `www/index.html`:
   lembrete diário para os pais (plugin `@capacitor/local-notifications`, liga em Config → Lembrete diário, passa pela
