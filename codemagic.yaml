@@ -1,26 +1,25 @@
 # Compilação do MultiplicaMente para iPhone/iPad no Codemagic (Mac na nuvem).
 # Gera o .ipa assinado e envia para o App Store Connect (TestFlight).
 #
-# Antes de rodar, no site do Codemagic:
-#   1. Teams → Integrations → Developer Portal: conectar uma chave de API do
-#      App Store Connect com o nome "MultiplicaMente ASC".
-#   2. Code signing identities → iOS: deixar o Codemagic gerar o certificado de
-#      distribuição e o perfil "App Store" do pacote com.solano.multiplicamente.
+# O app está na equipe da Tâmara (TAMARA CAVALCANTE, Team ID FSNSY7UUHF) desde 12/2026.
+# Já configurado no Codemagic (Settings da conta pessoal):
+#   1. Integrations → Developer Portal: chave "Tamara ASC" (Key ID YZ2B845DKY, equipe da Tâmara).
+#      A chave antiga "MultiplicaMente ASC" (VAW43SB9SJ) é da equipe Solano Bicalho e não vê este app.
+#   2. Code signing identities: certificado "tamara_distribution" (Apple Distribution, vence 14/12/2027)
+#      e perfil "tamara_multiplicamente_app_store" (App Store, com.solano.multiplicamente, vence 14/12/2027).
 workflows:
   ios-app-store:
     name: MultiplicaMente iOS (App Store)
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
-      app_store_connect: MultiplicaMente ASC
+      app_store_connect: Tamara ASC
     environment:
       ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.solano.multiplicamente
-      vars:
-        # O altool do Xcode 27 não acha o app pelo bundle id ("Unable to find Apple ID", builds 14 e 17):
-        # o envio do Codemagic repassa este id do app ao altool.
-        APP_STORE_CONNECT_ALTOOL_ADDITIONAL_ARGUMENTS: "--apple-id 6833585676"
+        provisioning_profiles:
+          - tamara_multiplicamente_app_store
+        certificates:
+          - tamara_distribution
       node: 22
       xcode: latest
     triggering:
@@ -106,7 +105,7 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 10
     integrations:
-      app_store_connect: MultiplicaMente ASC
+      app_store_connect: Tamara ASC
     triggering:
       events: []
     scripts:
