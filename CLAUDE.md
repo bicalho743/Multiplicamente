@@ -53,6 +53,13 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Google Play: workflow `android-play` envia para Produção como rascunho; o envio para revisão é do Solano.
 
 ## Onde paramos (14/12/2026)
+- **14/12 — Compilações da 1.0.31 (disparadas pelo site do Codemagic no Chrome "Browser 2"; no PC não há chave da API):**
+  Android build #5 (6b1fe17b6ec480f3788e8f1c) **OK**: .aab 1.0.31 enviado ao Play, Produção, como rascunho → falta o
+  Solano enviar para revisão. iOS build #14 compilou mas o envio falhou: "Unable to find Apple ID for Bundle ID"
+  (altool do Xcode 27). Corrigido no `codemagic.yaml` (commit a92bae8): etapa "Enviar ao App Store Connect" com
+  `xcrun altool --upload-package --apple-id 6833585676` e a chave da integração; saiu o `publishing.app_store_connect`
+  (o TestFlight externo falhava de qualquer jeito). iOS build #15 (6b1feb5d6ec480f3788e93ec) na fila para testar isso.
+  Chave da API do Codemagic: o Solano vai salvar em `C:\PROJETOS DIGITAIS\Chaves Privadas\codemagic\` (nunca no repo).
 - **14/12 — Versão 1.0.31 (no código, ainda não compilada nem enviada):** ideias do Duolingo aplicadas em `www/index.html`:
   lembrete diário para os pais (plugin `@capacitor/local-notifications`, liga em Config → Lembrete diário, passa pela
   verificação de adulto; agenda 7 dias, pula o dia em que já jogou, o 7º aviso diz que vai pausar; permissão de alarme
