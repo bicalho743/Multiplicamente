@@ -53,6 +53,15 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Google Play: workflow `android-play` envia para Produção como rascunho; o envio para revisão é do Solano.
 
 ## Onde paramos (14/12/2026)
+- **14/12 (sessão da nuvem): TELAS NOVAS DAS LOJAS** (6 telas reais do `www/` tiradas por script que joga 5 fases
+  sozinho: jornada, pergunta com combo, meta do dia, coleção, recordes, relatório dos pais; Corujão na 1 e na 4).
+  Arquivos e script em `marketing/2026-12-telas-loja/`; arte pelo gerador do planner-app
+  (`marketing/appstore/2026-12-telas-loja/fonte/gerar2.py multiplicamente`).
+  - **Google Play (conta do Solano):** capturas do telefone trocadas e SALVAS, **NÃO enviadas**. Junto na Visão geral está a
+    "descrição completa" salva em 12/12. A declaração de IA da ficha já estava em "Rotular" (não deu para mudar).
+  - **App Store (conta da Tamara):** a 1.0.29 está "Pronto para distribuição". Criada a versão **1.0.31 em "Preparar para
+    envio"** com as 6 telas (iPhone tela média, 1206x2622). Vai ao ar com o build iOS 1.0.31 (que depende da chave de API
+    nova da equipe da Tamara, ver abaixo).
 - **14/12 — Compilações da 1.0.31 (disparadas pelo site do Codemagic no Chrome "Browser 2"; no PC não há chave da API):**
   Android build #5 (6b1fe17b6ec480f3788e8f1c) **OK**: .aab 1.0.31 enviado ao Play, Produção, como rascunho → falta o
   Solano enviar para revisão. iOS: o .ipa 1.0.31 compila sempre; o problema é só o envio à Apple.
