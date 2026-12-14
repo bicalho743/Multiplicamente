@@ -9,7 +9,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Bundle / pacote: `com.solano.multiplicamente`
 - App Store Connect: app id `6833585676`
 - Codemagic: appId `6af482847e217e7e1a698645`
-- Versão atual: 1.0.29, build iOS 1.0.29 (3) (enviada para revisão da Apple em 12/11/2026).
+- Versão atual no código: 1.0.31 (14/12/2026). Na loja: Android 1.0.28 (1.0.30 em rascunho); iOS 1.0.29.
   A versão fica em `ios/App/App.xcodeproj/project.pbxproj` (MARKETING_VERSION) e
   `android/app/build.gradle` (versionName/versionCode); a versão da loja tem que ser igual.
 - Compra dentro do app: "MultiplicaMente Premium" (`premium_unlock`, não consumível).
@@ -51,6 +51,20 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 ## Regras
 - Nunca envie para revisão nem publique sem o usuário pedir.
 - Google Play: workflow `android-play` envia para Produção como rascunho; o envio para revisão é do Solano.
+
+## Onde paramos (14/12/2026)
+- **14/12 — Versão 1.0.31 (no código, ainda não compilada nem enviada):** ideias do Duolingo aplicadas em `www/index.html`:
+  lembrete diário para os pais (plugin `@capacitor/local-notifications`, liga em Config → Lembrete diário, passa pela
+  verificação de adulto; agenda 7 dias, pula o dia em que já jogou, o 7º aviso diz que vai pausar; permissão de alarme
+  exato removida no AndroidManifest), protetor de ofensiva (50 💎, até 2, toque no 🔥), marcos 3/7/14/30/50/100 com gemas,
+  "Meta de hoje" (1, 2 ou 3 fases, +10 💎), treino grátis nas tabuadas do Premium (3 por dia, sem estrela nem criatura),
+  e o Corujão (imagem `www/img/corujao.webp`) nas telas de pausa, derrota, história, ofensiva, comemoração e treino.
+  Testado no navegador (`.claude/launch.json` → app-www). Notas da versão em `marketing/loja/ficha_google_play.md` e
+  `marketing/appstore/textos.md`. Falta: rodar `android-play` e `ios-app-store` no Codemagic e testar no celular
+  (notificação de verdade só aparece no app instalado).
+- **Masko (masko.ai):** mascote "Corujão" criado em 14/12 no projeto MultiplicaMente (id 58f8335b-2bc1-4882-885a-bdf6d8286323),
+  a partir do ícone do app; pose "Acenando" pronta. Saldo ficou em US$ 0,50: animar custa a partir de US$ 1,25, então
+  para a coruja animada o Solano precisa comprar créditos em masko.ai/billing (a partir de US$ 10).
 
 ## Onde paramos (12/12/2026)
 - **12/12 — Android 1.0.30 no Play:** workflow android-play rodou com sucesso (build 6b1d3da2dbc5e115447930db). A versão

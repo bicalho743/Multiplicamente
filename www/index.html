@@ -733,6 +733,40 @@ body:not(.ios) .ios-only{display:none!important;}
 .rec-week{background:var(--green-bg);border:2.5px solid var(--green);border-radius:var(--r);padding:.7rem .9rem;margin-bottom:.8rem;font-weight:800;color:var(--green-sh);font-size:.9rem;display:flex;align-items:center;gap:.6rem;}
 .rec-week b{font-size:1.4rem;}
 
+/* ── CORUJÃO (mascote) ───────────────────────────────────── */
+.coru{display:block;margin:0 auto;width:110px;height:110px;object-fit:contain;animation:coruBob 2.4s ease-in-out infinite;transform-origin:50% 90%;}
+.coru.sm{width:44px;height:44px;margin:0;flex-shrink:0;animation-duration:3s;}
+.coru.lg{width:140px;height:140px;}
+.coru.happy{animation:coruHop .55s ease-in-out infinite alternate;}
+@keyframes coruBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes coruHop{from{transform:translateY(0) scale(1)}to{transform:translateY(-12px) scale(1.05)}}
+.coru-say{background:var(--bg-card);border:2.5px solid var(--green);border-radius:14px;padding:.55rem .8rem;margin:.4rem auto .8rem;font-weight:800;font-size:.9rem;color:var(--dark);text-align:center;max-width:300px;position:relative;}
+.coru-say:before{content:'';position:absolute;top:-9px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--green);}
+/* ── META DO DIA ─────────────────────────────────────────── */
+.goal-card{display:flex;align-items:center;gap:.55rem;margin:.4rem .9rem 0;padding:.35rem .7rem .35rem .4rem;background:var(--bg-card);border:2.5px solid var(--gray);border-radius:var(--r);box-shadow:0 3px 0 var(--gray);cursor:pointer;flex-shrink:0;}
+.goal-card.done{border-color:var(--green);box-shadow:0 3px 0 var(--green-sh);background:var(--green-bg);}
+.goal-txt{flex:1;min-width:0;}
+.goal-t{font-weight:900;font-size:.85rem;color:var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.goal-bar{height:9px;background:var(--gray);border-radius:100px;margin-top:.25rem;overflow:hidden;}
+.goal-fill{height:100%;background:var(--green);border-radius:100px;transition:width .5s;}
+.goal-fire{font-weight:900;font-size:1rem;color:var(--yellow-sh);white-space:nowrap;}
+.pill.click{cursor:pointer;}
+/* ── OFENSIVA ────────────────────────────────────────────── */
+.stk-big{text-align:center;font-weight:900;font-size:2.6rem;color:var(--yellow-sh);line-height:1;margin:.2rem 0;}
+.stk-sub{text-align:center;font-weight:800;font-size:.85rem;color:var(--gray-dk);margin-bottom:.8rem;}
+.stk-box{background:var(--blue-bg);border:2px solid var(--blue);border-radius:var(--r);padding:.65rem .8rem;margin-bottom:.7rem;font-weight:700;font-size:.85rem;color:var(--dark);}
+.stk-box b{font-weight:900;}
+.stk-shields{font-size:1.5rem;letter-spacing:.2rem;text-align:center;margin:.3rem 0;}
+.stk-miles{display:flex;justify-content:space-between;gap:.3rem;margin:.2rem 0 .8rem;}
+.stk-mile{flex:1;text-align:center;border-radius:10px;padding:.3rem 0;font-weight:900;font-size:.75rem;background:var(--gray);color:var(--gray-dk);}
+.stk-mile.on{background:var(--yellow-bg);color:var(--yellow-sh);border:2px solid var(--yellow);}
+.goal-opts{display:flex;gap:.4rem;margin-top:.5rem;}
+.goal-opt{flex:1;padding:.5rem 0;border-radius:10px;border:2.5px solid var(--gray);background:var(--bg-card);font-family:'Nunito',sans-serif;font-weight:900;font-size:.85rem;color:var(--dark);cursor:pointer;}
+.goal-opt.sel{border-color:var(--green);background:var(--green-bg);color:var(--green-sh);}
+.rem-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-weight:700;font-size:.9rem;}
+.rem-time{font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;padding:.35rem .5rem;border:2px solid var(--gray);border-radius:10px;background:var(--bg-card);color:var(--dark);}
+.rem-note{font-size:.75rem;font-weight:700;color:var(--gray-dk);margin-top:.5rem;line-height:1.4;}
+
 </style>
 </head>
 <body>
@@ -785,7 +819,7 @@ body:not(.ios) .ios-only{display:none!important;}
 <!-- STORY MODAL -->
 <div class="modal-ov" id="mStory">
   <div class="modal-sheet">
-    <span class="break-emoji">🦉</span>
+    <img class="coru" src="img/corujao.webp" alt="Corujão">
     <div class="sheet-title">A Missão do Corujão!</div>
     <div style="background:var(--green-bg);border:2px solid var(--green);border-radius:var(--r);padding:.8rem;margin-bottom:.9rem;font-size:.88rem;font-weight:700;color:var(--green-sh);line-height:1.7;">
       🌳 Era uma vez um Corujão mágico que guardava as criaturas da Floresta dos Números...<br><br>
@@ -890,7 +924,7 @@ body:not(.ios) .ios-only{display:none!important;}
       <span style="font-size:.7rem;color:var(--gray-dk);margin-left:.2rem;">▾</span>
     </div>
     <div class="hud-pills" style="align-items:center;gap:.35rem;">
-      <div class="pill">🔥 <span id="hudStreak">0</span></div>
+      <div class="pill click" onclick="openStreak()">🔥 <span id="hudStreak">0</span></div>
       <div class="pill">⭐ <span id="hudStars">0</span></div>
       <button class="help-btn" onclick="openModal('mHelp')">?</button>
     </div>
@@ -911,6 +945,12 @@ body:not(.ios) .ios-only{display:none!important;}
 
   <!-- MISSIONS — JOURNEY MAP -->
   <div class="tab-panel active" id="tabMissions">
+    <!-- Meta do dia (com o Corujão) -->
+    <div class="goal-card" id="goalCard" onclick="openStreak()">
+      <img class="coru sm" src="img/corujao.webp" alt="">
+      <div class="goal-txt"><div class="goal-t" id="goalT">Meta de hoje: 1 fase</div><div class="goal-bar"><div class="goal-fill" id="goalFill" style="width:0%"></div></div></div>
+      <div class="goal-fire" id="goalFire">🔥 0</div>
+    </div>
     <!-- Missão das criaturas + missões do dia: uma linha fina -->
     <div class="home-chips">
       <button class="home-chip story" onclick="openModal('mStory')">🦉 <span id="storyProgress">0/180</span> criaturas</button>
@@ -964,6 +1004,21 @@ body:not(.ios) .ios-only{display:none!important;}
             <span class="toggle-slider"></span>
           </label>
         </div>
+      </div>
+      <div class="settings-card">
+        <h3>🔔 Lembrete diário</h3>
+        <div class="rem-row">
+          <span>Avisar no celular para jogar</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="remToggle" onchange="toggleReminder(this.checked)">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="rem-row" style="margin-top:.6rem;">
+          <span>Horário</span>
+          <input type="time" class="rem-time" id="remTime" value="18:00" onchange="changeReminderTime(this.value)">
+        </div>
+        <div class="rem-note" id="remNote">No máximo 1 aviso por dia, só nos dias em que ainda não jogou. Se ficar 1 semana sem jogar, os avisos param sozinhos.</div>
       </div>
       <div class="settings-card">
         <h3>👑 Premium</h3>
@@ -1080,7 +1135,17 @@ body:not(.ios) .ios-only{display:none!important;}
     <div class="help-row">
       <div class="help-icon">🔥</div>
       <div class="help-info"><h4>Ofensiva (dias seguidos)</h4>
-      <p>Aumenta a cada dia em que você termina pelo menos uma partida. Se pular um dia, recomeça. Tente manter sua ofensiva!</p></div>
+      <p>Aumenta a cada dia em que você termina pelo menos uma partida. Se pular um dia, recomeça, a não ser que você tenha um 🛡️ protetor. Toque no 🔥 para ver.</p></div>
+    </div>
+    <div class="help-row">
+      <div class="help-icon">🛡️</div>
+      <div class="help-info"><h4>Protetor de ofensiva</h4>
+      <p>Custa gemas e guarda sua ofensiva se você ficar um dia sem jogar. Você pode ter até 2.</p></div>
+    </div>
+    <div class="help-row">
+      <div class="help-icon">🎯</div>
+      <div class="help-info"><h4>Meta de hoje</h4>
+      <p>Quantas fases jogar por dia (1, 2 ou 3). Cumpriu a meta, ganha gemas e o Corujão comemora!</p></div>
     </div>
     <div class="help-row">
       <div class="help-icon">⭐</div>
@@ -1109,9 +1174,9 @@ body:not(.ios) .ios-only{display:none!important;}
 <!-- Subjects key -->
 <div class="modal-ov" id="mBreak">
   <div class="modal-sheet">
-    <span class="break-emoji">🎉</span>
+    <img class="coru" src="img/corujao.webp" alt="Corujão">
     <div class="sheet-title">Pausa rápida!</div>
-    <div class="sheet-sub">Você está na metade! Continue! 💪</div>
+    <div class="coru-say" id="breakSay">Você está na metade! Continue! 💪</div>
     <button class="btn btn-green" onclick="closeModal('mBreak');renderQ()">CONTINUAR ⚡</button>
     <button class="btn btn-outline" onclick="closeModal('mBreak');goHome()">Voltar ao menu</button>
   </div>
@@ -1153,11 +1218,55 @@ body:not(.ios) .ios-only{display:none!important;}
 </div>
 <div class="modal-ov" id="mLose">
   <div class="modal-sheet">
-    <span class="break-emoji">💪</span>
+    <img class="coru" src="img/corujao.webp" alt="Corujão">
     <div class="sheet-title" style="color:var(--red-sh);">Quase lá!</div>
+    <div class="coru-say" id="loseSay">Errar faz parte de aprender. Vamos de novo?</div>
     <div class="sheet-sub">Você ganhou <strong id="loseGems" style="color:var(--green);">0 💎</strong> pelo esforço!</div>
     <button class="btn btn-green" onclick="closeModal('mLose');restartLast()">Tentar de novo 🔄</button>
-    <button class="btn btn-outline" onclick="closeModal('mLose');goHome()">Menu 🏠</button>
+    <button class="btn btn-outline" onclick="closeModal('mLose');goHome();nextQueued()">Menu 🏠</button>
+  </div>
+</div>
+
+<!-- OFENSIVA + META DO DIA -->
+<div class="modal-ov" id="mStreak">
+  <div class="modal-sheet">
+    <img class="coru" src="img/corujao.webp" alt="Corujão">
+    <div class="stk-big" id="stkBig">🔥 0</div>
+    <div class="stk-sub" id="stkSub">dias seguidos</div>
+    <div class="coru-say" id="stkSay">Jogue 1 fase por dia para a ofensiva crescer!</div>
+    <div class="stk-miles" id="stkMiles"></div>
+    <div class="stk-box">
+      <b>🛡️ Protetor de ofensiva</b> — guarda sua ofensiva se você ficar um dia sem jogar.
+      <div class="stk-shields" id="stkShields">▫️▫️</div>
+      <button class="btn btn-green" id="stkBuy" onclick="buyFreeze()">Comprar protetor · 50 💎</button>
+    </div>
+    <div class="stk-box">
+      <b>🎯 Meta de hoje</b> — quantas fases por dia?
+      <div class="goal-opts" id="goalOpts"></div>
+    </div>
+    <button class="btn btn-outline" onclick="closeModal('mStreak')">Fechar</button>
+  </div>
+</div>
+<!-- Comemoração: marco de ofensiva, meta cumprida ou protetor usado -->
+<div class="modal-ov" id="mCelebrate">
+  <div class="modal-sheet">
+    <img class="coru lg happy" src="img/corujao.webp" alt="Corujão">
+    <div class="sheet-title" id="celTitle">🔥 7 dias seguidos!</div>
+    <div class="coru-say" id="celSay">Que orgulho! Você está criando um superpoder.</div>
+    <div class="rewards-row" id="celRew"></div>
+    <button class="btn btn-green" onclick="closeModal('mCelebrate');nextQueued()">CONTINUAR 🚀</button>
+  </div>
+</div>
+<!-- Tabuada Premium: treino grátis -->
+<div class="modal-ov" id="mPractice">
+  <div class="modal-sheet">
+    <img class="coru" src="img/corujao.webp" alt="Corujão">
+    <div class="sheet-title" id="pracTitle">Tabuada do 7</div>
+    <div class="coru-say" id="pracSay">Esta fase é do Premium, mas você pode treinar com o Corujão!</div>
+    <button class="btn btn-green" id="pracGo" onclick="startPracticeFromModal()">🏋️ Treinar grátis</button>
+    <div class="rem-note" id="pracNote" style="text-align:center;margin:.3rem 0 .7rem;">O treino não vale estrelas nem criaturas.</div>
+    <button class="btn btn-outline" onclick="closeModal('mPractice');showPremium()">👑 Ver o Premium</button>
+    <button class="link-btn" onclick="closeModal('mPractice')">Agora não</button>
   </div>
 </div>
 
@@ -2128,9 +2237,143 @@ function sp(){const data=gd();data.profiles[Pi]={...P};sd(data);saveProfileToClo
 // Trocar de jogador: volta para a lista de perfis e mantém a conta da nuvem conectada
 function switchPlayer(){ P=null; renderLogin(); show('sLogin'); }
 function logout(){ switchPlayer(); }
-function updateStreak(){const today=new Date().toDateString();if(!P||P.lastDate===today)return;const yest=new Date();yest.setDate(yest.getDate()-1);P.streak=P.lastDate===yest.toDateString()?(P.streak||0)+1:1;P.lastDate=today;P.bestStreak=Math.max(P.bestStreak||0,P.streak)}
-// Ofensiva exibida: zera se o último dia jogado foi antes de ontem
-function streakOf(p){if(!p||!p.lastDate)return 0;const yest=new Date();yest.setDate(yest.getDate()-1);return(p.lastDate===new Date().toDateString()||p.lastDate===yest.toDateString())?(p.streak||0):0}
+// ── OFENSIVA (dias seguidos), PROTETOR e META DO DIA ─────────
+const STREAK_MILES=[3,7,14,30,50,100];
+const MILE_REW={3:20,7:50,14:80,30:150,50:200,100:300};
+const FREEZE_COST=50, FREEZE_MAX=2, GOAL_REW=10;
+// Dias de calendário entre a data salva (toDateString) e hoje
+function daysSince(ds){ if(!ds) return Infinity; const a=new Date(ds); if(isNaN(a)) return Infinity; const b=new Date(); const m=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(); return Math.round((m(b)-m(a))/864e5); }
+// Chamada ao terminar uma partida. Os protetores cobrem os dias sem jogar.
+function updateStreak(){
+  if(!P) return null; const gap=daysSince(P.lastDate); if(gap<=0) return null;
+  const info={};
+  if(gap===1) P.streak=(P.streak||0)+1;
+  else if(gap!==Infinity && (P.streak||0)>0 && gap-1<=(P.freezes||0)){ info.usedFreeze=gap-1; P.freezes=(P.freezes||0)-(gap-1); P.streak=(P.streak||0)+1; }
+  else P.streak=1;
+  P.lastDate=new Date().toDateString(); P.bestStreak=Math.max(P.bestStreak||0,P.streak);
+  info.streak=P.streak;
+  if(STREAK_MILES.includes(P.streak) && !(P.miles||[]).includes(P.streak)){ info.mile=P.streak; P.miles=(P.miles||[]).concat(P.streak); P.gems=(P.gems||0)+MILE_REW[P.streak]; }
+  return info;
+}
+// Ofensiva exibida: continua viva se o último dia foi ontem ou se os protetores cobrem a falta
+function streakOf(p){ if(!p||!p.lastDate) return 0; const gap=daysSince(p.lastDate); if(gap<=1) return p.streak||0; return (gap-1)<=(p.freezes||0)?(p.streak||0):0; }
+function goalTarget(){ return (P&&P.goal)||1; }
+function todayGames(){ return (P&&P.today&&P.today.d===new Date().toDateString())?P.today.n:0; }
+// Conta a partida do dia; devolve true quando a meta acabou de ser cumprida
+function bumpToday(){
+  const d=new Date().toDateString(); if(!P.today||P.today.d!==d) P.today={d,n:0,ok:false};
+  P.today.n++;
+  if(!P.today.ok && P.today.n>=goalTarget()){ P.today.ok=true; P.gems=(P.gems||0)+GOAL_REW; return true; }
+  return false;
+}
+function renderGoal(){
+  if(!P) return; const t=goalTarget(), n=Math.min(todayGames(),t), done=n>=t, st=streakOf(P);
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('goalT', done ? '✅ Meta de hoje cumprida!' : `Meta de hoje: ${n}/${t} ${t===1?'fase':'fases'}`);
+  const f=document.getElementById('goalFill'); if(f) f.style.width=Math.round(n/t*100)+'%';
+  set('goalFire','🔥 '+st+((P.freezes||0)?' 🛡️':''));
+  const c=document.getElementById('goalCard'); if(c) c.classList.toggle('done',done);
+}
+function openStreak(){ if(!P) return; renderStreakModal(); openModal('mStreak'); }
+function renderStreakModal(){
+  const st=streakOf(P), best=Math.max(P.bestStreak||0,st), f=P.freezes||0, t=goalTarget(), n=todayGames();
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('stkBig','🔥 '+st);
+  set('stkSub',(st===1?'dia seguido':'dias seguidos')+(best>st?` · recorde: ${best}`:''));
+  set('stkSay', n>=t ? 'Meta de hoje cumprida! Volte amanhã para a ofensiva crescer. 🌙'
+    : n>0 ? `Falta${t-n>1?'m':''} ${t-n} ${t-n===1?'fase':'fases'} para a meta de hoje!`
+    : st>0 ? 'Jogue uma fase hoje para a ofensiva continuar!' : 'Jogue uma fase hoje para começar sua ofensiva!');
+  document.getElementById('stkMiles').innerHTML=STREAK_MILES.map(m=>`<div class="stk-mile${best>=m?' on':''}">${m}🔥</div>`).join('');
+  document.getElementById('stkShields').innerHTML='🛡️'.repeat(f)+'<span style="filter:grayscale(1);opacity:.25">🛡️</span>'.repeat(FREEZE_MAX-f);
+  const b=document.getElementById('stkBuy');
+  b.textContent = f>=FREEZE_MAX ? 'Você já tem 2 protetores ✓' : `Comprar protetor · ${FREEZE_COST} 💎 (você tem ${P.gems||0})`;
+  b.className = 'btn '+(f>=FREEZE_MAX||(P.gems||0)<FREEZE_COST ? 'btn-outline' : 'btn-green');
+  document.getElementById('goalOpts').innerHTML=[1,2,3].map(k=>`<button class="goal-opt${k===t?' sel':''}" onclick="setGoal(${k})">${k} ${k===1?'fase':'fases'}</button>`).join('');
+}
+function buyFreeze(){
+  const f=P.freezes||0;
+  if(f>=FREEZE_MAX){ flash('Você já tem 2 protetores!','ok'); return; }
+  if((P.gems||0)<FREEZE_COST){ playDuck(); flash(`Faltam ${FREEZE_COST-(P.gems||0)} 💎`,'err'); return; }
+  P.gems-=FREEZE_COST; P.freezes=f+1; sp(); playSuccess(); flash('Protetor comprado! 🛡️','ok');
+  renderStreakModal(); renderHome();
+}
+function setGoal(k){
+  P.goal=k; if(P.today&&P.today.d===new Date().toDateString()&&P.today.n>=k) P.today.ok=true;
+  sp(); renderStreakModal(); renderGoal();
+}
+// Fila de telas que aparecem depois da vitória/derrota (comemorações, avisos)
+let modalQueue=[];
+function nextQueued(){ const f=modalQueue.shift(); if(f) setTimeout(f,350); }
+function celebrate(title,say,chips){
+  document.getElementById('celTitle').textContent=title;
+  document.getElementById('celSay').textContent=say;
+  document.getElementById('celRew').innerHTML=(chips||[]).map(c=>`<div class="rew-chip">${c}</div>`).join('');
+  openModal('mCelebrate'); try{ playSuccess(); confetti(); }catch(e){}
+}
+function queueStreakNews(sInfo, goalHit){
+  if(sInfo && sInfo.usedFreeze) modalQueue.push(()=>celebrate('🛡️ Ofensiva salva!',`Seu protetor guardou a ofensiva enquanto você estava fora. Agora são ${sInfo.streak} dias!`,['🔥 '+sInfo.streak+' dias seguidos']));
+  if(sInfo && sInfo.mile){ const m=sInfo.mile; modalQueue.push(()=>celebrate(`🔥 ${m} dias seguidos!`, m>=30?'Incrível! Você é um mestre da tabuada de verdade!':m>=7?'Uma semana inteira! Que orgulho de você!':'Três dias seguidos! Você está criando um superpoder.', ['💎 +'+MILE_REW[m]].concat(goalHit?['🎯 Meta de hoje +'+GOAL_REW+'💎']:[]))); }
+  else if(goalHit){ const st=streakOf(P); modalQueue.push(()=>celebrate('🎯 Meta de hoje cumprida!', st>1?`São ${st} dias seguidos! Volte amanhã para continuar.`:'Volte amanhã para começar uma ofensiva!', ['💎 +'+GOAL_REW,'🔥 '+st+(st===1?' dia':' dias')])); }
+}
+// ── TREINO GRÁTIS nas tabuadas do Premium (não vale estrela nem criatura)
+const PRACTICE_PER_DAY=3;
+function practiceRec(){ const d=new Date().toDateString(); let r={}; try{ r=JSON.parse(localStorage.getItem('mm_practice')||'{}'); }catch(e){} return r.d===d?r:{d,n:0}; }
+function practiceLeft(){ return Math.max(0,PRACTICE_PER_DAY-practiceRec().n); }
+function usePracticeSlot(){ const r=practiceRec(); r.n++; localStorage.setItem('mm_practice',JSON.stringify(r)); }
+let pracTable=null;
+function openPractice(table){
+  pracTable=table; const left=practiceLeft();
+  document.getElementById('pracTitle').textContent=`Tabuada do ${table} (${SUBJECTS[subject].op})`;
+  const go=document.getElementById('pracGo'); go.disabled=left<=0; go.style.opacity=left<=0?'.5':'';
+  document.getElementById('pracSay').textContent = left>0 ? 'Esta fase é do Premium, mas você pode treinar comigo!' : 'Os treinos grátis de hoje acabaram. Amanhã tem mais!';
+  document.getElementById('pracNote').textContent = left>0 ? `O treino não vale estrelas nem criaturas. Hoje ainda dá para treinar ${left}x.` : 'No Premium você joga todas as fases quando quiser.';
+  openModal('mPractice');
+}
+function startPracticeFromModal(){ if(practiceLeft()<=0) return; closeModal('mPractice'); usePracticeSlot(); startGame(pracTable,true); }
+// ── LEMBRETE DIÁRIO (notificação local, decidido por um adulto)
+const REM_KEY='mm_remind', REM_IDS=[701,702,703,704,705,706,707];
+function remCfg(){ try{ return Object.assign({on:false,t:'18:00'}, JSON.parse(localStorage.getItem(REM_KEY)||'{}')); }catch(e){ return {on:false,t:'18:00'}; } }
+function saveRem(c){ localStorage.setItem(REM_KEY, JSON.stringify(c)); }
+function LN(){ const n=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform(); return n&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications||null; }
+function renderReminderUI(){ const c=remCfg(), tg=document.getElementById('remToggle'), tm=document.getElementById('remTime'); if(tg) tg.checked=c.on; if(tm){ tm.value=c.t; tm.disabled=!c.on; } }
+function toggleReminder(on){
+  if(!on){ const c=remCfg(); c.on=false; saveRem(c); cancelReminders(); renderReminderUI(); flash('Lembrete desligado','ok'); return; }
+  document.getElementById('remToggle').checked=false; // só liga depois da confirmação do adulto
+  parentGate(async ()=>{
+    const ln=LN();
+    if(ln){ try{ let pm=await ln.checkPermissions(); if(pm.display!=='granted') pm=await ln.requestPermissions(); if(pm.display!=='granted'){ flash('Permita as notificações nos Ajustes do celular','err'); renderReminderUI(); return; } }catch(e){} }
+    const c=remCfg(); c.on=true; saveRem(c); renderReminderUI(); await scheduleReminders();
+    flash(ln?'Lembrete ligado! 🔔':'Lembrete salvo (funciona no app do celular)','ok');
+  });
+}
+function changeReminderTime(v){ if(!/^\d{2}:\d{2}$/.test(v)) return; const c=remCfg(); c.t=v; saveRem(c); scheduleReminders(); }
+async function cancelReminders(){ const ln=LN(); if(!ln) return; try{ await ln.cancel({notifications:REM_IDS.map(id=>({id}))}); }catch(e){} }
+// Agenda os próximos 7 dias. Pula hoje se alguém já jogou. Se ninguém abrir o app por 1 semana, os avisos acabam.
+async function scheduleReminders(){
+  const ln=LN(); if(!ln) return;
+  await cancelReminders();
+  const c=remCfg(); if(!c.on) return;
+  const ps=((gd().profiles)||[]).slice().sort((a,b)=>daysSince(a.lastDate)-daysSince(b.lastDate));
+  const main=ps[0]||null, name=main?main.name:'', who=name||'a criança';
+  const playedToday=ps.some(x=>daysSince(x.lastDate)===0), st=main?streakOf(main):0;
+  const [h,m]=c.t.split(':').map(Number), now=new Date();
+  const generic=[
+    ['🦉 O Corujão está esperando!', `${who} tem criaturas para resgatar na Floresta dos Números.`],
+    ['🦉 Hora da tabuada!', '3 minutinhos por dia fazem a tabuada grudar na cabeça.'],
+    ['🎯 Missões do dia prontas', `Novas missões com gemas esperando por ${who}.`],
+  ];
+  const list=[];
+  for(let d=0; d<7; d++){
+    const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,h,m,0);
+    if(at<=now || (d===0&&playedToday)) continue;
+    let msg;
+    if(d===6) msg=['🦉 Vamos pausar os lembretes', 'Sem problema! Quando quiserem voltar, o Corujão estará aqui.'];
+    else if(st>1 && (d===0 || (d===1&&playedToday))) msg=[`🔥 ${who}: ${st} ${st===1?'dia seguido':'dias seguidos'}!`, 'Uma fase hoje mantém a ofensiva. Leva só 3 minutinhos.'];
+    else msg=generic[d%generic.length];
+    list.push({id:REM_IDS[d], title:msg[0], body:msg[1], schedule:{at, allowWhileIdle:true}});
+  }
+  if(list.length){ try{ await ln.schedule({notifications:list}); }catch(e){} }
+}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const TOTAL_CRE = 180; // 4 operações × 5 coleções × 9 tabuadas
 function renderHome(){
@@ -2144,7 +2387,7 @@ function renderHome(){
   set('profileModalCloud', fbUser ? '☁️ '+( fbUser.displayName||fbUser.email) : '📱 Perfil local');
   document.querySelectorAll('.dbn,.dbn-sm').forEach(b=>b.classList.toggle('sel',parseInt(b.dataset.d)===diff));
   const db=document.getElementById('diffBadge');if(db)db.textContent=DLBL[diff]||'Sem timer';
-  updatePremiumUI();updateStoryProgress();renderMissions();renderJourney();renderBossBtn();
+  updatePremiumUI();updateStoryProgress();renderMissions();renderJourney();renderBossBtn();renderGoal();
 }
 // Tabuadas já passadas (≥1⭐) na operação atual — base do Desafio Misto
 function passedTables(){ const ts=getTS(); return Object.keys(ts).filter(t=>(ts[t]||0)>=1).map(Number).sort((a,b)=>a-b); }
@@ -2267,7 +2510,7 @@ function renderJourney(){
         cls = 'jnode jlocked-premium';
         div.className = cls;
         div.innerHTML = `<div class="jnode-num">🔒</div><div class="jnode-lbl">Premium</div><div class="premium-badge">👑</div>`;
-        div.onclick = () => openPremium();
+        div.onclick = () => openPractice(n.t);
       } else {
         div.onclick = () => openSpeed(n.t);
       }
@@ -2414,14 +2657,14 @@ function mkAns(c,q){
   while(s.size<4){const v=~~(Math.random()*5)+1;const w=Math.random()>.5?c+v:Math.max(1,c-v);if(w!==c)s.add(w)}
   return Array.from(s).sort(()=>Math.random()-.5);
 }
-function startGame(table){
-  if(isTableLocked(table)){
-    openPremium(); return;
+function startGame(table,practice){
+  if(isTableLocked(table) && !practice){
+    openPractice(table); return;
   }
-  clearInterval(tIv);clearTimeout(autoT);GS={table,questions:mkQ(table),cur:0,ok:0,wrong:0,combo:0,maxCombo:0,hearts:3,diff,hintUsed:false};
+  clearInterval(tIv);clearTimeout(autoT);GS={table,questions:mkQ(table),cur:0,ok:0,wrong:0,combo:0,maxCombo:0,hearts:3,diff:practice?0:diff,hintUsed:false,practice:!!practice};
   initPowerups();document.getElementById('resultBar').className='result-bar hidden';document.getElementById('sGame').classList.remove('rb-visible');show('sGame');renderQ();
 }
-function restartLast(){if(GS)startGame(GS.table)}
+function restartLast(){if(!GS)return;if(GS.practice){if(practiceLeft()<=0){goHome();openPractice(GS.table);return;}usePracticeSlot();}startGame(GS.table,GS.practice)}
 function renderQ(){
   clearInterval(tIv);clearTimeout(autoT);waitNext=false;document.getElementById('resultBar').className='result-bar hidden';document.getElementById('sGame').classList.remove('rb-visible');
   const q=GS.questions[GS.cur];const ans=q.ans!==undefined?q.ans:q.a*q.b;
@@ -2463,34 +2706,36 @@ function explainQ(q,ans){
 }
 function setupTimer(){
   const ring=document.getElementById('qRing'),nt=document.getElementById('qNoTimer');
-  if(diff===0){ring.style.display='none';nt.style.display='flex';return}
+  const sd=GS.diff;
+  if(sd===0){ring.style.display='none';nt.style.display='flex';return}
   ring.style.display='block';nt.style.display='none';
   const arc=document.getElementById('qArc'),num=document.getElementById('qNum');
   const C=2*Math.PI*25;arc.style.strokeDasharray=C;
-  let elapsed=0;const total=diff*1000,step=50;
-  updateRing(diff,diff,arc,num,C);
-  tIv=setInterval(()=>{elapsed+=step;const rem=Math.max(0,(total-elapsed)/1000);updateRing(rem,diff,arc,num,C);if(rem<=1)playTick();if(elapsed>=total){clearInterval(tIv);timeOut()}},step);
+  let elapsed=0;const total=sd*1000,step=50;
+  updateRing(sd,sd,arc,num,C);
+  tIv=setInterval(()=>{elapsed+=step;const rem=Math.max(0,(total-elapsed)/1000);updateRing(rem,sd,arc,num,C);if(rem<=1)playTick();if(elapsed>=total){clearInterval(tIv);timeOut()}},step);
 }
 function updateRing(rem,total,arc,num,C){const pct=rem/total;arc.style.strokeDashoffset=C*(1-pct);num.textContent=Math.ceil(rem);arc.className='qr-arc'+(pct>.5?'':pct>.25?' warn':' hot')}
 function timeOut(){const q=GS.questions[GS.cur];const ans=q.ans!==undefined?q.ans:q.a*q.b;GS.combo=0;GS.wrong++;GS.hearts--;playDuck();showRB(false,`Tempo! A resposta era ${ans}`,explainQ(q,ans));showExplain(q);for(let i=0;i<4;i++){const b=document.getElementById('a'+i);b.disabled=true;if(parseInt(b.textContent)===ans)b.classList.add('correct')}if(GS.hearts<=0){setTimeout(()=>endGame(false),1500);return}}
 function pick(sel,correct,btn){if(waitNext)return;clearInterval(tIv);for(let i=0;i<4;i++)document.getElementById('a'+i).disabled=true;if(sel===correct){btn.classList.add('correct');GS.ok++;GS.combo++;GS.maxCombo=Math.max(GS.maxCombo,GS.combo);P.totalOk=(P.totalOk||0)+1;playSuccess();showRB(true,'Correto! 🎉',`${sel} é a resposta certa`);if(GS.combo>=3)showComboPop(GS.combo);else flash(PRAISES[~~(Math.random()*PRAISES.length)],'ok');updateMissionProgress('combo',GS.combo);autoT=setTimeout(nextQ,GS.combo>=3?1300:1000);}else{btn.classList.add('wrong');for(let i=0;i<4;i++){const b=document.getElementById('a'+i);if(parseInt(b.textContent)===correct)b.classList.add('correct')}GS.combo=0;GS.wrong++;GS.hearts--;P.totalWrong=(P.totalWrong||0)+1;playDuck();showRB(false,`A resposta era ${correct}`,explainQ(GS.questions[GS.cur],correct));showExplain(GS.questions[GS.cur]);if(GS.hearts<=0){setTimeout(()=>endGame(false),1600);return}}}
 function showRB(ok,title,sub){waitNext=true;const bar=document.getElementById('resultBar');bar.className='result-bar '+(ok?'rb-correct':'rb-wrong');document.getElementById('rbIcon').textContent=ok?'✅':'❌';document.getElementById('rbTitle').textContent=title;document.getElementById('rbSub').textContent=sub;document.getElementById('sGame').classList.add('rb-visible');document.getElementById('hintBtn').style.display='none';}
 let autoT=null;
-function nextQ(){clearTimeout(autoT);if(!waitNext||GS.hearts<=0)return;GS.cur++;if(GS.cur>=GS.questions.length){endGame(true);return}if(GS.cur===5){openModal('mBreak');return}renderQ()}
+function nextQ(){clearTimeout(autoT);if(!waitNext||GS.hearts<=0)return;GS.cur++;if(GS.cur>=GS.questions.length){endGame(true);return}if(GS.cur===5){const BS=['Você está na metade! Continue! 💪','Metade feita! Você está mandando bem!','Já foram 5! Faltam só mais 5.'];document.getElementById('breakSay').textContent=BS[~~(Math.random()*BS.length)];openModal('mBreak');return}renderQ()}
 function endGame(won){
   clearInterval(tIv);clearTimeout(autoT);P.totalGames=(P.totalGames||0)+1;const acc=GS.ok/GS.questions.length;
-  updateStreak();P.bestCombo=Math.max(P.bestCombo||0,GS.maxCombo);if(won)P.wins=(P.wins||0)+1;
+  const sInfo=updateStreak(), goalHit=bumpToday(); queueStreakNews(sInfo,goalHit);
+  P.bestCombo=Math.max(P.bestCombo||0,GS.maxCombo);if(won)P.wins=(P.wins||0)+1;
   const perfect = won&&acc===1&&GS.wrong===0&&!GS.hintUsed;
   if(perfect) P.perfectGames=(P.perfectGames||0)+1;
-  const log={table:GS.table,subject,ok:GS.ok,total:GS.questions.length,acc:~~(acc*100),won,combo:GS.maxCombo,diff,ts:Date.now(),date:new Date().toLocaleString('pt-BR')};
+  const log={table:GS.table,subject,ok:GS.ok,total:GS.questions.length,acc:~~(acc*100),won,combo:GS.maxCombo,diff:GS.diff,practice:GS.practice||undefined,ts:Date.now(),date:new Date().toLocaleString('pt-BR')};
   P.logs=P.logs||[];P.logs.unshift(log);if(P.logs.length>20)P.logs.pop();
   updateMissionProgress('games',1);
   if(perfect) updateMissionProgress('perfect',1);
   if(won){
-    const stars=perfect?3:acc>=.8?2:1;const t=GS.table;const ts2=getTS();const prev=ts2[t]||0;const nS=t!=='boss'?Math.max(prev,stars):prev;if(t!=='boss')setTStar(t,nS);const gained=Math.max(0,nS-prev);
-    const gems=GS.ok*2+GS.maxCombo*3+(acc===1?25:0)+(diff>0?(6-diff)*5:0);P.stars=(P.stars||0)+gained;P.gems=(P.gems||0)+gems;
+    const stars=perfect?3:acc>=.8?2:1;const t=GS.table;const ts2=getTS();const prev=ts2[t]||0;const real=t!=='boss'&&!GS.practice;const nS=real?Math.max(prev,stars):prev;if(real)setTStar(t,nS);const gained=Math.max(0,nS-prev);
+    const gems=GS.ok*2+GS.maxCombo*3+(acc===1?25:0)+(GS.diff>0?(6-GS.diff)*5:0);P.stars=(P.stars||0)+gained;P.gems=(P.gems||0)+gems;
     let cr=null;
-    if(stars===3&&t!=='boss'){
+    if(stars===3&&real){
       const gd=GS.diff||0;
       const cm=getCM(); cm[gd]=cm[gd]||[];
       if(!cm[gd].includes(t)){
@@ -2502,9 +2747,9 @@ function endGame(won){
     }sp();
     const wm=document.getElementById('winMascot');if(wm)wm.textContent=P.av||'🦉';
     document.getElementById('winEmoji').textContent=stars===3?'🏆':stars===2?'⭐':'🎉';
-    document.getElementById('winTitle').textContent=stars===3?'Perfeito! 🏆':stars===2?'Muito bem! ⭐':'Parabéns! 🎉';
+    document.getElementById('winTitle').textContent=GS.practice?'Treino concluído! 💪':stars===3?'Perfeito! 🏆':stars===2?'Muito bem! ⭐':'Parabéns! 🎉';
     const sr=document.getElementById('winStars');sr.innerHTML='';for(let i=0;i<3;i++){const s=document.createElement('span');s.className='star-item'+(i>=stars?' empty':'');s.textContent='⭐';sr.appendChild(s)}
-    document.getElementById('winRewards').innerHTML=(GS.hintUsed&&acc===1&&GS.wrong===0?`<div class="rew-chip" style="flex-basis:100%;justify-content:center;">💡 Sem usar a ajuda vale 3⭐!</div>`:'')+`<div class="rew-chip">💎 +${gems}</div>${gained>0?`<div class="rew-chip">⭐ +${gained}</div>`:''} ${GS.maxCombo>=3?`<div class="rew-chip">🔥 Combo ×${GS.maxCombo}</div>`:''} ${cr?`<div class="rew-chip" style="border-color:${cr.col};">${cr.e} ${cr.n} resgatada!</div>`:''}`;
+    document.getElementById('winRewards').innerHTML=(GS.hintUsed&&acc===1&&GS.wrong===0?`<div class="rew-chip" style="flex-basis:100%;justify-content:center;">💡 Sem usar a ajuda vale 3⭐!</div>`:'')+`<div class="rew-chip">💎 +${gems}</div>${gained>0?`<div class="rew-chip">⭐ +${gained}</div>`:''} ${GS.maxCombo>=3?`<div class="rew-chip">🔥 Combo ×${GS.maxCombo}</div>`:''} ${cr?`<div class="rew-chip" style="border-color:${cr.col};">${cr.e} ${cr.n} resgatada!</div>`:''}${sInfo&&P.streak>1?`<div class="rew-chip">🔥 ${P.streak} dias seguidos</div>`:''}${GS.practice?`<div class="rew-chip" style="flex-basis:100%;justify-content:center;">🏋️ Treino: no Premium esta fase vale ⭐ e criaturas</div>`:''}`;
     confetti();playWin(stars);if(stars===3) bigWinCelebration();openModal('mWin');setTimeout(moveJourneyChar,600);
     // Avisos extras só aparecem depois que a criança fecha a celebração
     afterWin=null;
@@ -2519,10 +2764,14 @@ function endGame(won){
       }
     }
     if(!afterWin && stars>=2 && shouldAskReview()) afterWin='mReview';
-  }else{const gems=GS.ok;P.gems=(P.gems||0)+gems;sp();document.getElementById('loseGems').textContent=gems+' 💎';openModal('mLose')}
+  }else{const gems=GS.ok;P.gems=(P.gems||0)+gems;sp();document.getElementById('loseGems').textContent=gems+' 💎';
+    const LOSE_SAY=['Errar faz parte de aprender. Vamos de novo?','Quase! Cada tentativa deixa a tabuada mais fácil.','Respira fundo e tenta mais uma vez. Eu acredito em você!','Até o Corujão erra às vezes. Bora tentar de novo?'];
+    document.getElementById('loseSay').textContent=LOSE_SAY[~~(Math.random()*LOSE_SAY.length)];
+    openModal('mLose')}
+  scheduleReminders();
 }
 let afterWin=null;
-function closeWin(){closeModal('mWin');goHome();if(afterWin){const m=afterWin;afterWin=null;setTimeout(()=>openModal(m),400);}}
+function closeWin(){closeModal('mWin');goHome();if(afterWin){const m=afterWin;afterWin=null;modalQueue.push(()=>openModal(m));}nextQueued();}
 function showParentPin(){document.getElementById('pinInput').value='';document.getElementById('pinErr').textContent='';show('sParentPin')}
 // PIN dos pais guardado como hash (SHA-256), nunca em texto
 async function hashPin(pin){
@@ -2933,7 +3182,7 @@ function saveNewPin(){ // (o hash é calculado em setPin)
 // ── VELOCIDADE (escolhida ao tocar numa tabuada) ──────────────
 const SPD_NAMES = {0:'Sem tempo',5:'5 segundos',4:'4 segundos',3:'3 segundos',2:'2 segundos'};
 function openSpeed(table){
-  if(isTableLocked(table)){ openPremium(); return; }
+  if(isTableLocked(table)){ openPractice(table); return; }
   const passed = passedTables();
   if(table==='boss' && passed.length<2){ playDuck(); flash('Passe 2 tabuadas para liberar o Desafio Misto! 🔒','err'); return; }
   const op = SUBJECTS[subject].op;
@@ -3005,7 +3254,8 @@ window.addEventListener('resize', fitApp);
 fitApp();
 
 initFirebase();
-window.addEventListener('load', ()=>{ setTimeout(initBilling, 1500); });
+renderReminderUI();
+window.addEventListener('load', ()=>{ setTimeout(initBilling, 1500); setTimeout(scheduleReminders, 2500); });
 </script>
 </div><!-- /app -->
 </body>

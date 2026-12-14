@@ -58,9 +58,11 @@ Desenvolvido no Brasil, em português, para crianças brasileiras.
 
 Baixe grátis e comece pela tabuada do 2! 🚀
 
-## O que há de novo (500) — versão 1.0.30
+## O que há de novo (500) — versão 1.0.31
 
-• Nova tela do Premium: a criança mostra para um adulto tudo o que vai ganhar; a verificação para pais aparece só na hora de comprar.
-• As tabuadas do 2 e do 3 são grátis; o Premium libera do 4 ao 10. Quem já jogou do 4 ao 6 continua com elas liberadas.
-• Restaurar compra e Premium para todos os perfis do aparelho.
-• Correções e melhorias.
+• Lembrete diário para os pais (opcional, no máximo 1 aviso por dia, só se ainda não jogou).
+• Ofensiva com protetor 🛡️: guarda os dias seguidos se a criança ficar um dia sem jogar. Comemorações nos 3, 7, 14 e 30 dias.
+• Meta de hoje: escolha 1, 2 ou 3 fases por dia.
+• Treino grátis nas tabuadas do Premium (3 por dia, sem estrelas nem criaturas).
+• O Corujão agora acompanha a criança no jogo.
+• As tabuadas do 2 e do 3 são grátis; o Premium libera do 4 ao 10.
