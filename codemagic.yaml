@@ -17,6 +17,10 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.solano.multiplicamente
+      vars:
+        # O altool do Xcode 27 não acha o app pelo bundle id ("Unable to find Apple ID", builds 14 e 17):
+        # o envio do Codemagic repassa este id do app ao altool.
+        APP_STORE_CONNECT_ALTOOL_ADDITIONAL_ARGUMENTS: "--apple-id 6833585676"
       node: 22
       xcode: latest
     triggering:
@@ -39,9 +43,9 @@ workflows:
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
-    # Envio pelo próprio Codemagic (funcionou no build 13). O envio manual com a chave da integração não
-    # funciona (a variável não traz a chave .p8 de verdade; builds 15 e 16). Sem TestFlight externo:
-    # ele exige as "Informações de teste" preenchidas no App Store Connect.
+    # Envio pelo próprio Codemagic (o envio manual com a chave da integração não funciona: a variável não traz
+    # a chave .p8 de verdade; builds 15 e 16). Sem TestFlight externo: ele exige as "Informações de teste"
+    # preenchidas no App Store Connect.
     publishing:
       app_store_connect:
         auth: integration
