@@ -62,7 +62,12 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
     14/12/2027) e perfil **tamara_multiplicamente_app_store** ("MultiplicaMente App Store Codemagic" no portal, vence
     14/12/2027).
   - `codemagic.yaml` (commit 7a5ca2c): `ios-app-store` e `asc-preparar-revisao` usam "Tamara ASC"; `ios_signing` aponta
-    para esse perfil e certificado; saiu o `--apple-id`. iOS build **#19** (6b20610c6ec480f3788ed22c) disparado.
+    para esse perfil e certificado; saiu o `--apple-id`. iOS build **#19** (6b20610c6ec480f3788ed22c) **OK**: chegou à
+    Apple (processamento levou ~2 h; aviso 90076 "perda de acesso ao keychain" por causa da troca de equipe, sem efeito
+    no app). **Compilação 19 escolhida na versão 1.0.31** do App Store Connect, com "O que há de novo" (sem o emoji 🛡️,
+    que a Apple recusa) e a descrição corrigida para "2 e 3 grátis / Premium 4 ao 10". Salvo; **NÃO enviado**. Falta o
+    Solano clicar em "Adicionar para revisão" (junto com a 1.0.31 do Android).
+  - No Chrome, os perfis trocam de nome (Browser 1/2/3) a cada reconexão; o da Tâmara é o deviceId 05ebe01d-2c81-4672-a3eb-1685f696f8a8.
   - Outros apps (Meu Studio, Planner, Enxoval, Agenda MEI, Minha Diária) ainda usam "MultiplicaMente ASC" nos yaml deles.
 - **14/12 noite — conferido pelo Claude:**
   - **Codemagic: a chave NÃO foi trocada ainda.** Em Settings → Integrations → Developer Portal → Manage keys há só

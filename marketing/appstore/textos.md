@@ -53,9 +53,11 @@ As tabuadas do 2 e do 3 são grátis, em todas as operações. O Premium libera 
 
 ## Novidades desta versão (1.0.31)
 
+(A Apple recusa o emoji 🛡️ neste campo: "caracteres inválidos".)
+
 ```
 • Lembrete diário para os pais (opcional, no máximo 1 aviso por dia, só se ainda não jogou).
-• Ofensiva com protetor 🛡️: guarda os dias seguidos se a criança ficar um dia sem jogar. Comemorações nos 3, 7, 14 e 30 dias.
+• Ofensiva com protetor: guarda os dias seguidos se a criança ficar um dia sem jogar. Comemorações nos 3, 7, 14 e 30 dias.
 • Meta de hoje: escolha 1, 2 ou 3 fases por dia.
 • Treino grátis nas tabuadas do Premium (3 por dia, sem estrelas nem criaturas).
 • O Corujão agora acompanha a criança no jogo.
