@@ -9,7 +9,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Bundle / pacote: `com.solano.multiplicamente`
 - App Store Connect: app id `6833585676`
 - Codemagic: appId `6af482847e217e7e1a698645`
-- Versão atual no código: 1.0.31 (14/12/2026). Na loja: Android 1.0.28 (1.0.30 em rascunho); iOS 1.0.29.
+- Versão atual no código: 1.0.31 (14/12/2026). Na loja: Android 1.0.28 (1.0.31 em rascunho); iOS 1.0.29 (1.0.31 em revisão desde 15/12).
   A versão fica em `ios/App/App.xcodeproj/project.pbxproj` (MARKETING_VERSION) e
   `android/app/build.gradle` (versionName/versionCode); a versão da loja tem que ser igual.
 - Compra dentro do app: "MultiplicaMente Premium" (`premium_unlock`, não consumível).
@@ -65,8 +65,9 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
     para esse perfil e certificado; saiu o `--apple-id`. iOS build **#19** (6b20610c6ec480f3788ed22c) **OK**: chegou à
     Apple (processamento levou ~2 h; aviso 90076 "perda de acesso ao keychain" por causa da troca de equipe, sem efeito
     no app). **Compilação 19 escolhida na versão 1.0.31** do App Store Connect, com "O que há de novo" (sem o emoji 🛡️,
-    que a Apple recusa) e a descrição corrigida para "2 e 3 grátis / Premium 4 ao 10". Salvo; **NÃO enviado**. Falta o
-    Solano clicar em "Adicionar para revisão" (junto com a 1.0.31 do Android).
+    que a Apple recusa) e a descrição corrigida para "2 e 3 grátis / Premium 4 ao 10". Salvo.
+    **15/12: iOS 1.0.31 (build 19) ENVIADO PARA REVISÃO** pelo Claude, a pedido do Solano ("Aguardando revisão";
+    lançamento automático depois da aprovação, para todos de uma vez). Android 1.0.31 ainda em rascunho no Play.
   - No Chrome, os perfis trocam de nome (Browser 1/2/3) a cada reconexão; o da Tâmara é o deviceId 05ebe01d-2c81-4672-a3eb-1685f696f8a8.
   - Outros apps (Meu Studio, Planner, Enxoval, Agenda MEI, Minha Diária) ainda usam "MultiplicaMente ASC" nos yaml deles.
 - **14/12 noite — conferido pelo Claude:**
