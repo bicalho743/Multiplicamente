@@ -80,8 +80,11 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   - iOS: build #20 (6b2537e96ab779f54a4373b1) **OK em 18/12**, enviado ao TestFlight; falta testar no iPhone. 
   - **18/12, pedido do Solano: mandar a 1.0.32 para produção nas duas lojas, com as telas novas.**
   - Android: build #6 (6b253d136ab779f54a437651) gerou o .aab 1.0.32 assinado (está nos Artifacts), mas o envio ao Play falhou:
-    "The caller does not have permission". Causa: na transferência de conta (16/12) a `eas-play-submit@play-publisher-514514` ficou
-    sem nenhum app em "Permissões do app". Falta o Solano autorizar dar a ela acesso só ao MultiplicaMente e rodar `android-play` de novo.
+    "The caller does not have permission". A `eas-play-submit@play-publisher-514514` TEM acesso ao app no Play (dado em 18/12 às 9h01;
+    às 11h20, com ok do Solano, ganhou também "Liberar apps para as faixas de teste"), mas a API ainda recusa (builds 6b2540ce,
+    6b254166 e 6b25426d). Causa provável: o Google demora (24 h ou mais) para a permissão valer. Agora o `android-play` para cedo e mostra o erro.
+    Caminho manual: Play → Produção → versão 1.0.32 (nome e notas já preenchidos) → soltar o `app-release.aab` do build #6
+    (14 MB, o Claude só envia até 10 MB) → Avançar → Salvar → Visão geral da publicação → enviar tudo (o Solano já autorizou o envio).
   - iOS: `ios-app-store-revisao` build 6b253e2e6ab779f54a4376d9 **OK: ENVIADO PARA REVISÃO em 18/12 às 11h14** ("Aguardando revisão"; publica sozinho se aprovado).
 - **Play, mudanças SALVAS e NÃO enviadas (vão junto com a 1.0.32; reiniciar a análise da 1.0.31 já foi autorizado):** pausar a faixa
   Santa_Marcelina e as 6 telas novas (mul-v2, as mesmas do telefone) em tablet 7", tablet 10", computador e Android XR.
