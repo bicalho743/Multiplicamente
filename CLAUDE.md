@@ -9,7 +9,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Bundle / pacote: `com.solano.multiplicamente`
 - App Store Connect: app id `6833585676`
 - Codemagic: appId `6af482847e217e7e1a698645`
-- Versão atual no código: 1.0.31 (14/12/2026). Na loja: iOS 1.0.31 (no ar desde 16/12); Android 1.0.28 (1.0.31 em análise do Google desde 18/12).
+- Versão atual no código: 1.0.32 (18/12/2026). Na loja: iOS 1.0.31 (no ar desde 16/12); Android 1.0.28 (1.0.31 em análise do Google desde 18/12).
   A versão fica em `ios/App/App.xcodeproj/project.pbxproj` (MARKETING_VERSION) e
   `android/app/build.gradle` (versionName/versionCode); a versão da loja tem que ser igual.
 - Compra dentro do app: "MultiplicaMente Premium" (`premium_unlock`, não consumível).
@@ -48,6 +48,16 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   {"appId":"6af482847e217e7e1a698645","workflowId":"ios-app-store","branch":"main"};
   status: GET /builds/<id>; log de uma etapa: GET /builds/<id>/step/<buildActions[]._id>.
 
+## Correção sem build novo (a partir da 1.0.32)
+- Para HTML, CSS, JS, textos, imagens e sons de `www/`. Plugin, permissão, ícone nativo ou versão: build novo.
+- Publicar (só quando o usuário pedir): `python scripts/publicar_correcao.py "o que mudou"`, depois commit e push da pasta `ota/`.
+  O GitHub Pages publica em 1 a 2 min. Vale só para quem está na MESMA versão (`ota/<versão>.json`): rode com o
+  `versionName` do código igual ao da loja.
+- O app baixa só o que mudou, 6 s depois de abrir, e aplica na abertura SEGUINTE. Se não abrir em 20 s, volta sozinho.
+- Plugin `@capgo/capacitor-updater` (grátis, modo manual, sem servidor nem estatística da Capgo). Não mude `statsUrl`,
+  `updateUrl` e `channelUrl` (vazios de propósito: app infantil).
+- Testado no emulador Android em 18/12 (baixou, aplicou, e uma correção quebrada foi desfeita). No iPhone ainda não.
+
 ## Regras
 - Nunca envie para revisão nem publique sem o usuário pedir.
 - Google Play: workflow `android-play` envia para Produção como rascunho; o envio para revisão é do Solano.
@@ -58,18 +68,27 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   senha, código ou documento, parar e avisar.
 
 ## Onde paramos (18/12/2026)
+- **Versão 1.0.32 (código pronto e no GitHub):**
+  - Abertura nova com o Corujão (`#sOnb`, `ONB_STEPS` no `www/index.html`): nome, nível, tabuada difícil, meta, plano e parte
+    do adulto. PIN opcional no começo. A tabuada difícil fica marcada no mapa (🎯) e pode ser treinada de graça.
+  - Pio do Corujão (`playOwl`, som gerado no aparelho) e ele aparece de lado com 3, 5, 8 e 10 acertos seguidos.
+  - Corrigido: em celular lento o Corujão sumia ou parava (`coruWhenPlaying`, `coruAviso`), e o Firebase às vezes não
+    carregava porque os arquivos rodavam fora de ordem (`s.async = false`).
+  - iOS: build disparado no Codemagic em 18/12 (#20, 6b2537e96ab779f54a4373b1). Falta criar a versão 1.0.32 no App Store Connect.
+  - Android: **não compilada de propósito**. Rodar `android-play` só depois que a 1.0.31 sair da análise.
+- **Play, 5 mudanças SALVAS e NÃO enviadas:** pausar a faixa Santa_Marcelina e telas novas de tablet 7", tablet 10",
+  computador e Android XR. Ao enviar, o Play avisa que cancela e reinicia a análise da 1.0.31 (em análise desde 18/12);
+  por isso foi cancelado. Enviar depois da aprovação, ou antes se o Solano aceitar reiniciar.
+- **Masko:** 2 animações novas, "oi" e "pensa" (US$ 2,50). Saldo: US$ 1,00 (não paga outra animação, que custa US$ 1,25).
 - **Conta do Play mudou:** em 16/12 os apps foram transferidos de "Candeia Tecs" (solanobicalho) para **"Candeia Tec"**,
   id 6615811645453848415, login da Tâmara (Chrome deviceId 05ebe01d-2c81-4672-a3eb-1685f696f8a8). A conta antiga está vazia.
   "Status da política" da conta nova: nenhum problema; sem aviso de pagamento na página inicial nem nas notificações
   (não abri o perfil de pagamentos). A conta de serviço `eas-play-submit@play-publisher-514514` está ativa na conta nova.
 - **Android 1.0.31 ENVIADO PARA REVISÃO em 18/12** (100%, mesmos países): "Alterações em análise". Publica sozinho se aprovado.
   A descrição "2 e 3 grátis" já está no ar e as 6 telas novas de telefone já estão na ficha (publicação de 15/12).
-- **Aviso em aberto:** "O app precisa usar Billing 8.0.0 ou mais recente" (Status da política do app). O código usa 8.0.0;
-  causa provável: a faixa de teste fechado "Santa_Marcelina" ainda está ativa com a 1.0.17 (código 18, 11/05/2026). Produção e
-  teste interno estão na 1.0.28. Solução (pedir OK ao Solano): pausar essa faixa ou colocar nela a 1.0.31.
-- **Falta na ficha do Play:** as telas de tablet 10", computador e Android XR ainda são as antigas (R$ 9,90, "tabuadas 6-10",
-  135 criaturas) e são as que aparecem no site do Play. Trocar depois que a revisão terminar.
-- **Ideias do app Keiki (post do @Appkittie, 18/12; nada feito ainda):** abertura curta para os pais com o Corujão (nome, ano
+- **Aviso em aberto:** "O app precisa usar Billing 8.0.0 ou mais recente". Causa provável: a faixa Santa_Marcelina com a 1.0.17.
+  Conferir se some depois que a pausa dela for enviada.
+- **Ideias do app Keiki (post do @Appkittie, 18/12; abertura e plano feitos na 1.0.32):** abertura curta para os pais com o Corujão (nome, ano
   escolar, tabuada difícil), "Plano do(a) [nome]" e Premium mostrado cedo nessa parte dos pais. Manter pagamento único; não
   copiar assinatura semanal, desconto falso nem pedir nota antes de jogar.
 
