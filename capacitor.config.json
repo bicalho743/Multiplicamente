@@ -16,7 +16,7 @@
       "statsUrl": "",
       "channelUrl": "",
       "updateUrl": "",
-      "appReadyTimeout": 10000,
+      "appReadyTimeout": 20000,
       "resetWhenUpdate": true
     }
   }

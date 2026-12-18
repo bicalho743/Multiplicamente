@@ -1537,6 +1537,7 @@ function loadFirebaseScripts(callback){
   scripts.forEach(src => {
     const s = document.createElement('script');
     s.src = src;
+    s.async = false; // executa na ordem da lista: o auth quebra se rodar antes do app
     s.onload = () => { if(++loaded === scripts.length && !failed) callback(null); };
     s.onerror = () => { if(!failed){ failed=true; callback(new Error('CDN indisponível')); } };
     document.head.appendChild(s);
@@ -2387,8 +2388,8 @@ function onbOwl(kind){
   let h; try{ h=MaskoPlayer.mount(box,{clip:{webm:`img/anim/corujao-${kind}.webm`,hevc:`img/anim/corujao-${kind}.mov`},sound:false}); }catch(e){ box.remove(); return; }
   const m=box._m={h,box};
   const ready=()=>{ if(!box.classList.contains('wait')||!box.isConnected) return; box.classList.remove('wait'); img.style.visibility='hidden'; if(onbMk&&onbMk!==m) kill(onbMk); onbMk=m; };
-  h.on('pose',ready); h.on('clip',ready);
-  h.on('error',()=>{ kill(m); if(onbMk===m){ onbMk=null; img.style.visibility=''; } });
+  coruWhenPlaying(h,box,ready);
+  h.on('error',e=>{ if(coruAviso(e)) return; kill(m); if(onbMk===m){ onbMk=null; img.style.visibility=''; } });
 }
 window.addEventListener('load',()=>{ if(onb) onbOwl(ONB_OWL[onb.step]); });
 const ONB_OWL={hi:'oi',name:'pensa',level:'parado',hard:'pensa',goal:'incentiva',making:'pensa',plan:'comemora',adult:'oi'};
@@ -3072,6 +3073,14 @@ function renderDash(){
 function show(id){if(id==='sLogin'&&!onbSkip&&!gd().profiles.length){onbStart('hi');return}if(id!=='sOnb')onbLeave();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id!=='sHome')document.querySelectorAll('#sHome img.coru[data-anim]').forEach(coruStop)}
 // ── CORUJÃO ANIMADO (Masko player; os vídeos ficam dentro do app, em img/anim) ──
 // Mostra a imagem parada até o vídeo começar; se algo falhar, a imagem continua.
+// Só troca a imagem pelo vídeo quando ele está andando de verdade (celular lento demora: sem isto o Corujão some)
+function coruWhenPlaying(h,box,cb){
+  const vids=n=>[...n.querySelectorAll('*')].flatMap(e=>(e.tagName==='VIDEO'?[e]:[]).concat(e.shadowRoot?vids(e.shadowRoot):[]));
+  const t=setInterval(()=>{ if(!box.isConnected){ clearInterval(t); return; }
+    if(vids(box).some(v=>v.readyState>1&&v.currentTime>.04)){ clearInterval(t); cb(); } },80);
+}
+// "missing_end" = o aparelho perdeu o fim de uma volta; o player recomeça sozinho, não é falha
+const coruAviso=e=>!!e&&e.code==='missing_end';
 function coruAnimate(img){
   if(!window.MaskoPlayer || img._mk || !img.dataset.anim) return;
   const k=img.dataset.anim, box=document.createElement('div');
@@ -3080,8 +3089,8 @@ function coruAnimate(img){
   let h; try{ h=MaskoPlayer.mount(box,{clip:{webm:`img/anim/corujao-${k}.webm`,hevc:`img/anim/corujao-${k}.mov`},sound:false}); }catch(e){ box.remove(); return; }
   img._mk={h,box};
   const ready=()=>{ if(img._mk&&img._mk.box===box){ box.classList.remove('wait'); img.style.display='none'; } };
-  h.on('pose',ready); h.on('clip',ready);
-  h.on('error',()=>coruStop(img));
+  coruWhenPlaying(h,box,ready);
+  h.on('error',e=>{ if(!coruAviso(e)) coruStop(img); });
 }
 function coruStop(img){ const mk=img._mk; if(!mk) return; img._mk=null; try{ mk.h.destroy(); }catch(e){} mk.box.remove(); img.style.display=''; }
 function goHome(){clearInterval(tIv);clearTimeout(autoT);renderHome();show('sHome');document.querySelectorAll('.htab').forEach((t,i)=>t.classList.toggle('active',i===0));document.querySelectorAll('.tab-panel').forEach((p,i)=>p.classList.toggle('active',i===0))}
@@ -3526,7 +3535,7 @@ fitApp();
 // ── CORREÇÃO SEM BUILD NOVO (plugin capacitor-updater, arquivos no site do projeto) ──
 // Publicar: python scripts/publicar_correcao.py "o que mudou". Vale só para a mesma versão da loja (ota/<versão>.json).
 // O app baixa em silêncio os arquivos que mudaram e troca na PRÓXIMA abertura, nunca no meio de uma fase.
-// Se a correção não abrir direito em 10 s, o plugin volta sozinho e ela não é tentada de novo.
+// Se a correção não abrir direito em 20 s, o plugin volta sozinho e ela não é tentada de novo.
 const OTA_URL='https://bicalho743.github.io/Multiplicamente/ota/';
 function otaState(v){ if(v){ localStorage.setItem('mm_ota',JSON.stringify(v)); return v; } try{ return JSON.parse(localStorage.getItem('mm_ota')||'{}'); }catch(e){ return {}; } }
 async function otaStart(){

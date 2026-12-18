@@ -1,0 +1,1 @@
+# Correções sem build novo: ver scripts/publicar_correcao.py
