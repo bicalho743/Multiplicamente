@@ -9,7 +9,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Bundle / pacote: `com.solano.multiplicamente`
 - App Store Connect: app id `6833585676`
 - Codemagic: appId `6af482847e217e7e1a698645`
-- Versão atual no código: 1.0.31 (14/12/2026). Na loja: Android 1.0.28 (1.0.31 em rascunho); iOS 1.0.29 (1.0.31 em revisão desde 15/12).
+- Versão atual no código: 1.0.31 (14/12/2026). Na loja: iOS 1.0.31 (no ar desde 16/12); Android 1.0.28 (1.0.31 em análise do Google desde 18/12).
   A versão fica em `ios/App/App.xcodeproj/project.pbxproj` (MARKETING_VERSION) e
   `android/app/build.gradle` (versionName/versionCode); a versão da loja tem que ser igual.
 - Compra dentro do app: "MultiplicaMente Premium" (`premium_unlock`, não consumível).
@@ -20,7 +20,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - `asc-preparar-revisao`: roda `scripts/asc_preparar_revisao.py`, que preenche no App Store Connect a URL de
   privacidade, os direitos de conteúdo, a categoria, a compilação, o copyright e o contato da revisão, e
   imprime no fim o que ainda falta. Passe `REVIEW_CONTACT_PHONE` nas variables ao disparar. Não envia para revisão.
-- Os dois usam a integração `MultiplicaMente ASC` e `instance_type: mac_mini_m2` (o plano não tem Linux).
+- Os dois usam a integração `Tamara ASC` e `instance_type: mac_mini_m2` (o plano não tem Linux).
 
 ## Loja
 - Textos, imagens e roteiro do App Store Connect: `marketing/appstore/`.
@@ -51,6 +51,21 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 ## Regras
 - Nunca envie para revisão nem publique sem o usuário pedir.
 - Google Play: workflow `android-play` envia para Produção como rascunho; o envio para revisão é do Solano.
+
+## Onde paramos (18/12/2026)
+- **Conta do Play mudou:** em 16/12 os apps foram transferidos de "Candeia Tecs" (solanobicalho) para **"Candeia Tec"**,
+  id 6615811645453848415, login da Tâmara (Chrome deviceId 05ebe01d-2c81-4672-a3eb-1685f696f8a8). A conta antiga está vazia.
+  "Status da política" da conta nova: nenhum problema; sem aviso de pagamento na página inicial nem nas notificações
+  (não abri o perfil de pagamentos). A conta de serviço `eas-play-submit@play-publisher-514514` está ativa na conta nova.
+- **Android 1.0.31 ENVIADO PARA REVISÃO em 18/12** (100%, mesmos países): "Alterações em análise". Publica sozinho se aprovado.
+  A descrição "2 e 3 grátis" já está no ar e as 6 telas novas de telefone já estão na ficha (publicação de 15/12).
+- **Aviso em aberto:** "O app precisa usar Billing 8.0.0 ou mais recente" (Status da política do app). O código usa 8.0.0;
+  conferir se some depois da 1.0.31. Se não sumir, procurar versão antiga nas faixas de teste.
+- **Falta na ficha do Play:** as telas de tablet 10", computador e Android XR ainda são as antigas (R$ 9,90, "tabuadas 6-10",
+  135 criaturas) e são as que aparecem no site do Play. Trocar depois que a revisão terminar.
+- **Ideias do app Keiki (post do @Appkittie, 18/12; nada feito ainda):** abertura curta para os pais com o Corujão (nome, ano
+  escolar, tabuada difícil), "Plano do(a) [nome]" e Premium mostrado cedo nessa parte dos pais. Manter pagamento único; não
+  copiar assinatura semanal, desconto falso nem pedir nota antes de jogar.
 
 ## Onde paramos (14/12/2026)
 - **14/12 noite — iOS configurado para a equipe da Tâmara (Claude, Chrome "Browser 3" = perfil da Tâmara):**
@@ -175,7 +190,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   faturamento funciona. Gargalo: retenção, não preço. A oferta só aparece depois de vencer 2→6 em sequência, e a
   primeira tela é o ano de nascimento (parentGate) antes de mostrar o que o Premium tem. A ficha nova foi enviada e
   estava "em análise".
-- **Google Play — conta em risco (usuário):** a conta "Candeia Tecs" e todos os apps saem do Play em 28/12/2026 se a
+- **(RESOLVIDO: apps transferidos em 16/12) Google Play — conta em risco:** a conta "Candeia Tecs" e todos os apps saem do Play em 28/12/2026 se a
   forma de pagamento não for verificada. Há também um "problema urgente" no perfil de pagamentos (aviso de 30/11) e a
   declaração de status de comerciante (prazo 01/02/2027). Só o Solano pode resolver (dados de pagamento).
 - **Ficha do Google Play:** descrição completa reescrita em 06/12. Está em "Visão geral da publicação" como 1 mudança
