@@ -65,7 +65,8 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - **Android 1.0.31 ENVIADO PARA REVISÃO em 18/12** (100%, mesmos países): "Alterações em análise". Publica sozinho se aprovado.
   A descrição "2 e 3 grátis" já está no ar e as 6 telas novas de telefone já estão na ficha (publicação de 15/12).
 - **Aviso em aberto:** "O app precisa usar Billing 8.0.0 ou mais recente" (Status da política do app). O código usa 8.0.0;
-  conferir se some depois da 1.0.31. Se não sumir, procurar versão antiga nas faixas de teste.
+  causa provável: a faixa de teste fechado "Santa_Marcelina" ainda está ativa com a 1.0.17 (código 18, 11/05/2026). Produção e
+  teste interno estão na 1.0.28. Solução (pedir OK ao Solano): pausar essa faixa ou colocar nela a 1.0.31.
 - **Falta na ficha do Play:** as telas de tablet 10", computador e Android XR ainda são as antigas (R$ 9,90, "tabuadas 6-10",
   135 criaturas) e são as que aparecem no site do Play. Trocar depois que a revisão terminar.
 - **Ideias do app Keiki (post do @Appkittie, 18/12; nada feito ainda):** abertura curta para os pais com o Corujão (nome, ano
