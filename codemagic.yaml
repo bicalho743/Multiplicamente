@@ -29,9 +29,10 @@ workflows:
         script: npm ci --legacy-peer-deps
       - name: Copiar o app (www) para o projeto iOS
         script: npx cap sync ios
+      # PROJECT_BUILD_NUMBER conta todos os fluxos; BUILD_NUMBER recomeça do 1 em cada fluxo e a Apple recusaria
       - name: Número do build (sempre maior que o anterior)
         script: |
-          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" ios/App/App.xcodeproj/project.pbxproj
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $PROJECT_BUILD_NUMBER;/g" ios/App/App.xcodeproj/project.pbxproj
       - name: Aplicar assinatura
         script: xcode-project use-profiles
       - name: Gerar o .ipa
