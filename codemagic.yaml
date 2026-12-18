@@ -94,8 +94,9 @@ workflows:
       - name: Número da versão (versionCode maior que o último do Google Play)
         script: |
           # Sem --tracks: consulta todas as faixas do app (produção, testes etc.)
-          LATEST=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME" 2>/dev/null | tail -1)
-          case "$LATEST" in ''|*[!0-9]*) LATEST=0 ;; esac
+          # Sem acesso ao Play, para aqui e mostra o motivo (o envio falharia de qualquer jeito)
+          LATEST=$(google-play get-latest-build-number --package-name "$PACKAGE_NAME" 2>play.log | tail -1)
+          case "$LATEST" in ''|*[!0-9]*) echo "Sem acesso ao app no Google Play:"; grep -v -i 'warning\|^  from' play.log; exit 1 ;; esac
           echo "Último versionCode no Google Play: $LATEST"
           CURRENT=$(grep -o 'versionCode [0-9]*' android/app/build.gradle | grep -o '[0-9]*')
           NEXT=$(( LATEST + 1 )); [ "$CURRENT" -gt "$NEXT" ] && NEXT=$CURRENT
