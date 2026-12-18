@@ -58,6 +58,13 @@ Desenvolvido no Brasil, em português, para crianças brasileiras.
 
 Baixe grátis e comece pela tabuada do 2! 🚀
 
+## O que há de novo (500) — versão 1.0.32
+
+• Nova abertura com o Corujão: ele conversa com a criança, pergunta qual tabuada é a mais difícil e monta um plano só dela.
+• O Corujão pia e aparece na tela quando a criança acerta várias seguidas.
+• O desafio escolhido fica marcado no mapa e pode ser treinado de graça desde o primeiro dia.
+• O PIN dos pais agora é opcional no começo: dá para jogar em menos de um minuto.
+
 ## O que há de novo (500) — versão 1.0.31
 
 • Lembrete diário para os pais (opcional, no máximo 1 aviso por dia, só se ainda não jogou).

@@ -51,7 +51,16 @@ GRÁTIS PARA COMEÇAR
 As tabuadas do 2 e do 3 são grátis, em todas as operações. O Premium libera as tabuadas do 4 ao 10 em todas as operações, com pagamento único: sem assinatura. A compra é feita só por um adulto, com verificação para pais.
 ```
 
-## Novidades desta versão (1.0.31)
+## Novidades desta versão (1.0.32)
+
+```
+• Nova abertura com o Corujão: ele conversa com a criança, pergunta qual tabuada é a mais difícil e monta um plano só dela.
+• O Corujão pia e aparece na tela quando a criança acerta várias seguidas.
+• O desafio escolhido fica marcado no mapa e pode ser treinado de graça desde o primeiro dia.
+• O PIN dos pais agora é opcional no começo: dá para jogar em menos de um minuto.
+```
+
+## Novidades da versão 1.0.31 (no ar desde 16/12/2026)
 
 (A Apple recusa o emoji 🛡️ neste campo: "caracteres inválidos".)
 

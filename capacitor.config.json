@@ -4,9 +4,20 @@
   "webDir": "www",
   "plugins": {
     "GoogleAuth": {
-      "scopes": ["profile", "email"],
+      "scopes": [
+        "profile",
+        "email"
+      ],
       "serverClientId": "568776526292-dbu93qgvklkr5i84rcs9s4b353pd3q43.apps.googleusercontent.com",
       "forceCodeForRefreshToken": true
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "statsUrl": "",
+      "channelUrl": "",
+      "updateUrl": "",
+      "appReadyTimeout": 10000,
+      "resetWhenUpdate": true
     }
   }
 }

@@ -75,7 +75,7 @@ body[data-dark="1"] .inp{background:var(--bg-card);color:var(--text-main);}
 }
 #sSplash.fade-out{animation:splashOut .6s ease-in forwards;}
 @keyframes splashOut{to{opacity:0;transform:scale(1.05)}}
-.splash-owl{font-size:5rem;animation:splashOwl 1s ease-in-out infinite alternate;}
+.splash-owl{width:150px;height:150px;object-fit:contain;animation:splashOwl 1s ease-in-out infinite alternate;}
 @keyframes splashOwl{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-18px) rotate(5deg)}}
 .splash-title{font-size:clamp(1.6rem,9vw,2.2rem);font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2);letter-spacing:-1px;max-width:100%;padding:0 16px;text-align:center;line-height:1.1;overflow-wrap:anywhere;}
 .splash-sub{font-size:.95rem;font-weight:700;color:rgba(255,255,255,.8);}
@@ -128,7 +128,7 @@ body[data-dark="1"] .inp{background:var(--bg-card);color:var(--text-main);}
 /* LOGIN — redesign compacto */
 #sLogin{background:var(--bg-screen);flex-direction:column;height:100%;position:fixed;inset:0;}
 .login-top{background:var(--green);padding:.7rem 1.2rem .9rem;display:flex;align-items:center;gap:.6rem;flex-shrink:0;border-radius:0 0 20px 20px;box-shadow:0 4px 0 var(--green-sh);}
-.login-top-owl{font-size:1.8rem;animation:owlBob 2s ease-in-out infinite;}
+.login-top-owl{width:48px;height:48px;object-fit:contain;animation:owlBob 2s ease-in-out infinite;}
 @keyframes owlBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
 .login-top-text{flex:1;}
 .login-top-text h1{font-size:1.2rem;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15);line-height:1;}
@@ -151,8 +151,6 @@ body[data-dark="1"] .inp{background:var(--bg-card);color:var(--text-main);}
 /* add player collapsible */
 .add-player-toggle{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.6rem;background:none;border:2px dashed var(--gray);border-radius:var(--r);width:100%;font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;color:var(--gray-dk);cursor:pointer;transition:all .2s;}
 .add-player-toggle:hover{border-color:var(--blue);color:var(--blue);}
-.add-player-form{display:none;background:var(--bg-card);border:2px solid var(--gray);border-radius:var(--r);padding:.9rem;animation:si .2s ease-out;}
-.add-player-form.open{display:block;}
 .new-box{background:var(--bg-card);border:2px solid var(--gray);border-radius:var(--r);padding:.9rem;}
 .av-grid{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0;}
 .av-btn{width:40px;height:40px;font-size:1.25rem;background:var(--gray);border:2.5px solid transparent;border-radius:10px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;}
@@ -189,7 +187,7 @@ body[data-dark="1"] .inp{background:var(--bg-card);color:var(--text-main);}
 .home-topbar{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.1rem .5rem;border-bottom:2px solid var(--gray);flex-shrink:0;}
 .home-user{display:flex;align-items:center;gap:.55rem;}
 .home-av{width:38px;height:38px;font-size:1.35rem;background:var(--green-bg);border-radius:10px;display:flex;align-items:center;justify-content:center;border:2px solid var(--green);}
-.home-name{font-weight:800;font-size:.95rem;} .home-gems{font-size:.82rem;color:var(--gray-dk);font-weight:700;}
+.home-name{font-weight:800;font-size:.95rem;color:var(--text-main);} .home-gems{font-size:.82rem;color:var(--gray-dk);font-weight:700;}
 .hud-pills{display:flex;gap:.4rem;}
 .pill{display:flex;align-items:center;gap:.25rem;border-radius:100px;padding:.3rem .55rem;font-weight:800;font-size:.82rem;background:var(--yellow-bg);color:var(--yellow-sh);}
 .pill-b{background:var(--blue-bg);color:var(--blue-dk);}
@@ -771,6 +769,85 @@ body:not(.ios) .ios-only{display:none!important;}
 .rem-time{font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;padding:.35rem .5rem;border:2px solid var(--gray);border-radius:10px;background:var(--bg-card);color:var(--dark);}
 .rem-note{font-size:.75rem;font-weight:700;color:var(--gray-dk);margin-top:.5rem;line-height:1.4;}
 
+/* Corujão que aparece de lado nos acertos seguidos */
+.owl-peek{position:absolute;right:-10px;top:50%;width:106px;height:106px;margin-top:-53px;object-fit:contain;z-index:60;pointer-events:none;animation:owlPeek 1.3s ease-in-out forwards;}
+@keyframes owlPeek{0%{transform:translateX(130px) rotate(18deg)}22%{transform:translateX(0) rotate(-10deg)}36%{transform:translateX(0) translateY(-10px) rotate(-4deg)}50%{transform:translateX(0) rotate(-10deg)}64%{transform:translateX(0) translateY(-10px) rotate(-4deg)}78%{transform:translateX(0) rotate(-8deg)}100%{transform:translateX(130px) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){.owl-peek{animation:none;right:4px;}}
+.app-ver{text-align:center;font-size:.72rem;font-weight:700;color:var(--gray-dk);padding:.2rem 0 1rem;}
+
+/* ── ABERTURA (primeiro acesso, com o Corujão) ───────────── */
+#sOnb{background:linear-gradient(180deg,#8fdcff 0%,#c9f1ff 34%,#e9fbd8 60%);}
+body[data-dark="1"] #sOnb{background:linear-gradient(180deg,#0b2233 0%,#123a4d 40%,#12300a 70%);}
+.onb-top{display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem .3rem;flex-shrink:0;position:relative;z-index:3;min-height:56px;}
+.onb-back{width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.75);color:#2E7D00;font-size:1.3rem;font-weight:900;font-family:'Nunito',sans-serif;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.onb-bar{flex:1;height:12px;background:rgba(255,255,255,.65);border-radius:100px;overflow:hidden;margin-right:.4rem;}
+.onb-fill{height:100%;width:0;background:var(--green);border-radius:100px;transition:width .45s cubic-bezier(.3,1.4,.5,1);box-shadow:inset 0 3px 0 rgba(255,255,255,.35);}
+.onb-scene{position:relative;flex:0 0 auto;display:flex;align-items:flex-end;gap:.3rem;padding:0 1rem;height:172px;}
+.onb-hill{position:absolute;left:-15%;right:-15%;bottom:-70px;height:130px;border-radius:50%;background:linear-gradient(180deg,#7ed957,#58CC02);}
+.onb-hill.b{left:35%;right:-40%;bottom:-50px;height:130px;background:#a5e67e;}
+body[data-dark="1"] .onb-hill{background:#2b6b08;} body[data-dark="1"] .onb-hill.b{background:#1f4f08;}
+.onb-float{position:absolute;font-weight:900;color:#fff;opacity:.85;text-shadow:0 2px 0 rgba(0,90,140,.18);animation:onbFloat 4s ease-in-out infinite;pointer-events:none;}
+@keyframes onbFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+.onb-owl{position:relative;z-index:2;width:156px;height:156px;flex-shrink:0;margin-left:-10px;cursor:pointer;}
+.onb-owl>*{position:absolute!important;inset:0;width:100%!important;height:100%!important;margin:0!important;}
+.onb-owl img{object-fit:contain;}
+.onb-owl .wait{visibility:hidden;}
+.onb-owl.hop{animation:onbHop .5s ease-out;}
+@keyframes onbHop{0%,100%{transform:none}40%{transform:translateY(-22px) scale(1.05)}}
+.onb-say{position:relative;z-index:2;flex:1;align-self:center;background:var(--bg-card);color:var(--text-main);border-radius:20px;padding:.8rem .95rem;font-weight:900;font-size:1.12rem;line-height:1.25;box-shadow:0 5px 0 rgba(0,80,40,.13);animation:onbPop .4s cubic-bezier(.3,1.6,.5,1);overflow-wrap:anywhere;}
+.onb-say:before{content:'';position:absolute;left:-13px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right:15px solid var(--bg-card);}
+@keyframes onbPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.onb-sheet{position:relative;z-index:3;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg-card);color:var(--text-main);border-radius:28px 28px 0 0;box-shadow:0 -6px 24px rgba(0,80,40,.12);}
+.onb-body{flex:1;min-height:0;overflow-y:auto;padding:1.2rem 1.2rem .6rem;-webkit-overflow-scrolling:touch;}
+.onb-body>*{animation:onbUp .38s ease-out backwards;}
+.onb-body>*:nth-child(2){animation-delay:.06s}.onb-body>*:nth-child(3){animation-delay:.12s}.onb-body>*:nth-child(4){animation-delay:.18s}.onb-body>*:nth-child(n+5){animation-delay:.24s}
+@keyframes onbUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.onb-foot{padding:.5rem 1.2rem 1.2rem;flex-shrink:0;}
+.onb-foot:empty{display:none;}
+.onb-h{font-weight:900;font-size:1.55rem;line-height:1.15;text-align:center;color:var(--text-main);}
+.onb-p{font-weight:700;font-size:1rem;line-height:1.45;text-align:center;color:#6b6b6b;margin-top:.45rem;}
+body[data-dark="1"] .onb-p,body[data-dark="1"] .onb-opt small,body[data-dark="1"] .onb-card small,body[data-dark="1"] .onb-lbl{color:#b5b5b5;}
+.onb-lbl{font-weight:800;font-size:.95rem;color:#6b6b6b;margin:1rem 0 .5rem;}
+.onb-name{font-size:1.25rem;padding:.85rem 1rem;text-align:center;font-weight:900;user-select:text;}
+.onb-avs{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;}
+.onb-av{aspect-ratio:1;font-size:1.6rem;border-radius:14px;border:3px solid transparent;background:var(--bg-screen);cursor:pointer;transition:transform .15s;}
+.onb-av.sel{border-color:var(--blue);background:var(--blue-bg);transform:scale(1.08);}
+.onb-opt{width:100%;display:flex;align-items:center;gap:.85rem;text-align:left;background:var(--bg-card);color:var(--text-main);border:2.5px solid var(--gray);border-radius:18px;box-shadow:0 4px 0 var(--gray);padding:.8rem .95rem;margin-bottom:.75rem;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.05rem;cursor:pointer;}
+.onb-opt i{font-style:normal;font-size:1.8rem;width:38px;text-align:center;flex-shrink:0;}
+.onb-opt small{display:block;font-weight:700;font-size:.87rem;color:#6b6b6b;margin-top:.1rem;}
+.onb-opt.sel,.onb-num.sel{border-color:var(--green);background:var(--green-bg);box-shadow:0 4px 0 var(--green-sh);}
+.onb-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-bottom:.85rem;}
+.onb-num{border:2.5px solid var(--gray);border-radius:18px;box-shadow:0 4px 0 var(--gray);background:var(--bg-card);color:var(--text-main);font-family:'Nunito',sans-serif;font-weight:900;font-size:1.7rem;padding:.6rem 0;cursor:pointer;}
+.onb-opt:active,.onb-num:active{transform:translateY(3px);}
+.onb-card{display:flex;align-items:center;gap:.85rem;border-radius:18px;padding:.7rem .9rem;margin-top:.6rem;background:var(--bg-screen);font-weight:900;font-size:1rem;line-height:1.25;}
+.onb-card i{font-style:normal;font-size:1.7rem;width:36px;text-align:center;flex-shrink:0;}
+.onb-card small{display:block;font-weight:700;font-size:.85rem;color:#6b6b6b;margin-top:.1rem;}
+.onb-card>div{flex:1;min-width:0;}
+.onb-chk{display:flex;align-items:center;gap:.8rem;font-weight:800;font-size:1.05rem;padding:.6rem 0;opacity:.35;transition:opacity .3s;}
+.onb-chk b{width:30px;height:30px;border-radius:50%;background:var(--gray);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;transition:background .3s;}
+.onb-chk.on{opacity:1;} .onb-chk.on b{background:var(--green);}
+/* boas-vindas: Corujão grande no centro, balão em cima */
+#sOnb.hi .onb-top{visibility:hidden;min-height:0;height:14px;padding:0;}
+#sOnb.hi .onb-scene{flex:1 1 auto;min-height:0;height:auto;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:.2rem;padding-bottom:22px;}
+#sOnb.hi .onb-owl{width:min(86%,340px);height:auto;aspect-ratio:1;flex:0 1 auto;min-height:0;margin:0;}
+#sOnb.hi .onb-say{flex:0 0 auto;align-self:center;max-width:290px;text-align:center;font-size:1.2rem;}
+#sOnb.hi .onb-say:before{left:50%;top:auto;bottom:-13px;margin:0 0 0 -10px;border:10px solid transparent;border-bottom:0;border-top:14px solid var(--bg-card);}
+#sOnb.hi .onb-sheet{flex:0 0 auto;}
+#sOnb.hi .onb-hill{bottom:-40px;height:150px;}
+@media(min-height:740px){
+  #sOnb:not(.hi) .onb-scene{height:224px;} #sOnb:not(.hi) .onb-owl{width:190px;height:190px;margin-left:-16px;}
+  .onb-say{font-size:1.22rem;} .onb-body{padding-top:1.5rem;}
+  .onb-opt{padding:1.1rem 1rem;font-size:1.15rem;margin-bottom:.9rem;} .onb-opt i{font-size:2.1rem;width:44px;} .onb-opt small{font-size:.93rem;}
+  .onb-num{font-size:2rem;padding:.75rem 0;} .onb-card{padding:.85rem 1rem;}
+}
+@media(max-height:620px){
+  .onb-scene{height:132px;} .onb-owl{width:118px;height:118px;} .onb-say{font-size:1rem;padding:.6rem .8rem;}
+  #sOnb.hi .onb-owl{width:200px;} .onb-h{font-size:1.35rem;} .onb-foot{padding-bottom:.8rem;}
+}
+@media(max-height:430px){ #sOnb:not(.hi) .onb-scene{height:92px;} #sOnb:not(.hi) .onb-owl{width:84px;height:84px;} }
+@media(prefers-reduced-motion:reduce){ .onb-float,.onb-say,.onb-body>*,.onb-owl.hop{animation:none!important;} }
+.jnode.jfocus:after{content:'🎯';position:absolute;top:-10px;left:-8px;font-size:1.25rem;}
+
 </style>
 </head>
 <body>
@@ -780,7 +857,7 @@ body:not(.ios) .ios-only{display:none!important;}
 
 <!-- SPLASH -->
 <div id="sSplash">
-  <div class="splash-owl">🦉</div>
+  <img class="splash-owl" src="img/corujao.webp" alt="">
   <div class="splash-title">Multiplica<wbr>Mente</div>
   <div class="splash-sub">Aventura da Tabuada!</div>
   <div class="splash-dots">
@@ -848,7 +925,7 @@ body:not(.ios) .ios-only{display:none!important;}
 <div class="screen active" id="sLogin">
   <!-- Cabeçalho compacto -->
   <div class="login-top">
-    <span class="login-top-owl">🦉</span>
+    <img class="login-top-owl" src="img/corujao.webp" alt="">
     <div class="login-top-text">
       <h1>MultiplicaMente</h1>
       <p>Aventura da Tabuada!</p>
@@ -862,19 +939,8 @@ body:not(.ios) .ios-only{display:none!important;}
     <!-- Perfis existentes — renderizado pelo JS com profile-big para o 1º -->
     <div id="profilesArea"></div>
 
-    <!-- Adicionar jogador (colapsável) -->
-    <button class="add-player-toggle" id="addPlayerToggle" onclick="toggleAddPlayer()">
-      <span>＋</span> Adicionar jogador
-    </button>
-    <div class="add-player-form" id="addPlayerForm">
-      <div class="sec-lbl">Novo jogador</div>
-      <input class="inp" id="newName" placeholder="Nome da criança" maxlength="20">
-      <div class="av-grid" id="avGrid"></div>
-      <input class="inp" id="newPin" type="password" placeholder="PIN dos pais (4 números)" maxlength="4" inputmode="numeric">
-      <div style="font-size:.75rem;font-weight:700;color:var(--gray-dk);margin:-.2rem 0 .4rem;">🔒 Um adulto escolhe o PIN. Ele protege o relatório dos pais.</div>
-      <div class="auth-err" id="newErr"></div>
-      <button class="btn btn-green" onclick="createProfile()">🎮 Criar e jogar</button>
-    </div>
+    <!-- Novo jogador: abre as perguntas do Corujão (tela sOnb) -->
+    <button class="add-player-toggle" id="addPlayerToggle" onclick="onbNewPlayer()">＋ Adicionar jogador</button>
 
     <!-- Sincronização na nuvem — colapsável, para os pais -->
     <div class="cloud-section">
@@ -916,6 +982,27 @@ body:not(.ios) .ios-only{display:none!important;}
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ABERTURA: primeiro acesso e novo jogador (montada pelo JS, ver "ABERTURA") -->
+<div class="screen" id="sOnb">
+  <div class="onb-top">
+    <button class="onb-back" id="onbBack" onclick="onbPrev()" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="onb-bar"><div class="onb-fill" id="onbFill"></div></div>
+  </div>
+  <div class="onb-scene">
+    <span class="onb-float" style="left:8%;top:12%;font-size:1.9rem;">×</span>
+    <span class="onb-float" style="right:9%;top:6%;font-size:1.6rem;animation-delay:-1.2s;">7</span>
+    <span class="onb-float" style="left:20%;top:44%;font-size:1.3rem;animation-delay:-2.1s;">3</span>
+    <span class="onb-float" style="right:6%;top:48%;font-size:1.5rem;animation-delay:-3s;">56</span>
+    <div class="onb-hill b"></div><div class="onb-hill"></div>
+    <div class="onb-owl" id="onbOwl" onclick="onbTap()"><img src="img/corujao.webp" alt="Corujão"></div>
+    <div class="onb-say" id="onbSay" aria-live="polite"></div>
+  </div>
+  <div class="onb-sheet">
+    <div class="onb-body" id="onbBody"></div>
+    <div class="onb-foot" id="onbFoot"></div>
   </div>
 </div>
 
@@ -1037,6 +1124,7 @@ body:not(.ios) .ios-only{display:none!important;}
           <!-- preenchido pelo JS -->
         </div>
       </div>
+      <div class="app-ver" id="appVer"></div>
     </div>
   </div>
 
@@ -1457,7 +1545,8 @@ function loadFirebaseScripts(callback){
 
 function initFirebase(){
   // Sem internet: mostra os perfis na hora; o Firebase tenta carregar em segundo plano
-  if(!navigator.onLine) renderLogin(); else showLoading('Conectando...');
+  // Primeiro acesso: a abertura do Corujão aparece na hora, sem esperar a conexão
+  if(!navigator.onLine || !gd().profiles.length) renderLogin(); else showLoading('Conectando...');
   // Timeout de segurança — se Firebase não carregar em 8s, mostra login mesmo assim
   const safetyTimeout = setTimeout(()=>{
     console.warn('Firebase timeout — carregando sem conexão');
@@ -2144,6 +2233,7 @@ function playCombo(n){try{
   });
 }catch(e){}}
 function playWin(stars){try{
+  if(stars===3) playOwl(8,1.2);
   const ctx=AC();
   const ns=stars===3?[523,659,784,1047,1319,1047,784,659,523]:[523,659,784,1047];
   ns.forEach((f,i)=>{
@@ -2155,19 +2245,43 @@ function playWin(stars){try{
     o.start(t);o.stop(t+.29);
   });
 }catch(e){}}
-function testSounds(){playSuccess();setTimeout(playDuck,1400)}
+// Pio do Corujão ("hu-huuu"), feito na hora pelo aparelho: funciona sem internet e respeita o volume do app
+function hoot(t,f,dur,amp){
+  const ctx=AC(), out=ctx.createGain(); out.connect(ctx.destination);
+  out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(vol*amp,t+Math.min(.05,dur*.3));
+  out.gain.setValueAtTime(vol*amp,t+dur*.6); out.gain.linearRampToValueAtTime(0.0001,t+dur);
+  const lfo=ctx.createOscillator(), lg=ctx.createGain(); lfo.frequency.value=6.5; lg.gain.value=dur>.3?f*.022:0; lfo.connect(lg); lfo.start(t); lfo.stop(t+dur);
+  [[1,1],[2,.2],[3,.06]].forEach(([k,g])=>{
+    const o=ctx.createOscillator(), og=ctx.createGain(); o.type='sine'; og.gain.value=g;
+    o.frequency.setValueAtTime(f*k*.86,t); o.frequency.linearRampToValueAtTime(f*k*1.05,t+dur*.28); o.frequency.linearRampToValueAtTime(f*k*.88,t+dur);
+    lg.connect(o.frequency); o.connect(og); og.connect(out); o.start(t); o.stop(t+dur);
+  });
+  // sopro leve: deixa com jeito de coruja, e não de apito
+  const n=ctx.createBufferSource(), b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*dur),ctx.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  const bp=ctx.createBiquadFilter(), ng=ctx.createGain(); bp.type='bandpass'; bp.frequency.value=f*1.5; bp.Q.value=1.2; ng.gain.value=.09;
+  n.buffer=b; n.connect(bp); bp.connect(ng); ng.connect(out); n.start(t);
+}
+// n = acertos seguidos: quanto mais acertos, mais animado o pio
+function playOwl(n,delay){try{
+  const t=AC().currentTime+.02+(delay||0), f=n>=8?640:n>=5?590:540;
+  const seq = n>=8 ? [[0,.11],[.16,.11],[.32,.34],[.72,.4]] : n>=5 ? [[0,.12],[.18,.12],[.36,.48]] : [[0,.14],[.22,.5]];
+  seq.forEach(([a,d],i)=>hoot(t+a, f*(n>=8&&i===3?1.18:d>.2?1:.92), d, d>.2?.75:.6));
+}catch(e){}}
+const OWL_AT=[3,5,8,10]; // o Corujão aparece e pia nestes acertos seguidos
+function owlPeek(top){
+  const app=document.getElementById('app'), old=app.querySelector('.owl-peek'); if(old) old.remove();
+  const im=document.createElement('img'); im.className='owl-peek'; im.src='img/corujao.webp'; im.alt=''; if(top) im.style.top=top;
+  app.appendChild(im); setTimeout(()=>im.remove(),1300);
+}
+function testSounds(){playSuccess();setTimeout(()=>playOwl(5),900);setTimeout(playDuck,2300)}
 function setVol(v){vol=parseFloat(v);document.getElementById('volPct').textContent=Math.round(vol*100)+'%';if(P){P.vol=v;sp()}}
 function renderLogin(){
   const data=gd();
   const area=document.getElementById('profilesArea');
   area.innerHTML='';
   if(data.profiles.length){
-    // Fecha e limpa o formulário de novo jogador (fica aberto após criar o 1º perfil)
-    const form = document.getElementById('addPlayerForm');
-    const toggle = document.getElementById('addPlayerToggle');
-    if(form) form.classList.remove('open');
-    if(toggle){ toggle.style.display=''; toggle.textContent='＋ Adicionar jogador'; }
-    ['newName','newPin'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+    document.getElementById('addPlayerToggle').textContent='＋ Adicionar jogador';
     // First profile — big green button (primary action)
     const p0 = data.profiles[0];
     const big = document.createElement('div');
@@ -2184,25 +2298,14 @@ function renderLogin(){
       area.appendChild(d);
     });
   } else {
-    // No profiles — auto-open the add form
-    const form = document.getElementById('addPlayerForm');
-    const toggle = document.getElementById('addPlayerToggle');
-    if(form){ form.classList.add('open'); }
-    if(toggle){ toggle.style.display='none'; }
+    document.getElementById('addPlayerToggle').textContent='＋ Criar jogador';
   }
-  const ag=document.getElementById('avGrid');
-  if(ag){ ag.innerHTML='';AVATARS.forEach(a=>{const b=document.createElement('button');b.className='av-btn'+(a===selAv?' sel':'');b.textContent=a;b.onclick=()=>{selAv=a;ag.querySelectorAll('.av-btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};ag.appendChild(b)}); }
+  // Sem nenhum jogador: abertura do Corujão. Se os perfis da nuvem chegarem nas boas-vindas, vai para a lista.
+  const on=id=>document.getElementById(id).classList.contains('active');
+  if(!data.profiles.length && on('sLogin')) show('sLogin');
+  else if(data.profiles.length && on('sOnb') && onb && onb.step==='hi') show('sLogin');
   // Update cloud button in header
   updateAuthUI();
-}
-
-function toggleAddPlayer(){
-  const form = document.getElementById('addPlayerForm');
-  const toggle = document.getElementById('addPlayerToggle');
-  if(!form) return;
-  const isOpen = form.classList.contains('open');
-  form.classList.toggle('open');
-  if(toggle) toggle.textContent = isOpen ? '＋ Adicionar jogador' : '✕ Cancelar';
 }
 
 function toggleCloudSection(){
@@ -2222,8 +2325,12 @@ function openCloudSection(){
   if(arr) arr.classList.add('open');
   setTimeout(()=>{ if(body) body.scrollIntoView({behavior:'smooth',block:'start'}); }, 100);
 }
-function createProfile(){const nm=document.getElementById('newName').value.trim(),pin=document.getElementById('newPin').value.trim();const er=document.getElementById('newErr');er.textContent='';if(!nm){er.textContent='Digite o nome!';return}if(!/^\d{4}$/.test(pin)){er.textContent='Peça a um adulto para criar um PIN de 4 números.';return}createProfileWith(nm,pin);}
-async function createProfileWith(nm,pin){const data=gd();const p={name:nm,av:selAv,stars:0,gems:0,streak:0,lastDate:null,tableStars:{},creatures:[],totalOk:0,totalWrong:0,totalGames:0,logs:[],vol:.5};await setPin(p,pin);data.profiles.push(p);sd(data);loginAs(data.profiles.length-1)}
+async function createProfileWith(nm,pin,extra){
+  const data=gd();
+  const p={name:nm,av:selAv,stars:0,gems:0,streak:0,lastDate:null,tableStars:{},creatures:[],totalOk:0,totalWrong:0,totalGames:0,logs:[],vol:.5,...(extra||{})};
+  if(pin) await setPin(p,pin); // sem PIN: ele é criado na primeira vez que um adulto abrir o relatório
+  data.profiles.push(p);sd(data);loginAs(data.profiles.length-1);
+}
 function loginAs(idx){const data=gd();P=data.profiles[idx];Pi=idx;diff=P.diff||0;
   delete P.premium; // Premium agora é do aparelho, não do perfil
   if(P.pin && !P.pinHash){ const me=P; setPin(me, me.pin).then(()=>{ if(P===me) saveLocal(); }); }
@@ -2242,6 +2349,145 @@ function sp(){const data=gd();data.profiles[Pi]={...P};sd(data);saveProfileToClo
 // Trocar de jogador: volta para a lista de perfis e mantém a conta da nuvem conectada
 function switchPlayer(){ P=null; renderLogin(); show('sLogin'); }
 function logout(){ switchPlayer(); }
+
+// ── ABERTURA: perguntas do Corujão (primeiro acesso e novo jogador) ──
+// hi → name → level → hard → goal → making → plan → adult → primeira fase
+const ONB_STEPS=['hi','name','level','hard','goal','making','plan','adult'];
+let onb=null, onbSkip=false, onbTm=[];
+const onbEl=id=>document.getElementById(id);
+function onbLater(f,ms){ onbTm.push(setTimeout(f,ms)); }
+function onbClear(){ onbTm.forEach(clearTimeout); onbTm=[]; }
+function onbStart(step){
+  if(step==='hi' && onbEl('sOnb').classList.contains('active')) return; // já está na abertura: não recomeça
+  selAv=AVATARS[0];
+  onb={step, first:step==='hi', name:'', level:null, hard:null, goal:0};
+  onbGo(step); show('sOnb');
+}
+function onbNewPlayer(){ onbSkip=false; if(gd().profiles.length) onbStart('name'); else onbStart('hi'); }
+function onbHaveAccount(){ parentGate(()=>{ onbSkip=true; show('sLogin'); renderLogin(); openCloudSection(); }); }
+function onbLeave(){ if(!onb) return; onbClear(); onb=null; onbOwl(null); }
+function onbPrev(){
+  if(!onb) return;
+  const i=ONB_STEPS.indexOf(onb.step);
+  if(onb.step==='name' && !onb.first){ show('sLogin'); return; }
+  if(onb.step==='plan'){ onbGo('goal'); return; }
+  onbGo(ONB_STEPS[Math.max(0,i-1)]);
+}
+// Troca a animação do Corujão sem piscar: a antiga só sai quando a nova está pronta
+let onbMk=null, onbKind=null;
+function onbOwl(kind){
+  const st=onbEl('onbOwl'), img=st.querySelector('img');
+  if(kind===onbKind) return;
+  onbKind=kind;
+  const kill=m=>{ try{ m.h.destroy(); }catch(e){} m.box.remove(); };
+  st.querySelectorAll('.wait').forEach(b=>{ if(b._m) kill(b._m); });
+  if(!kind){ if(onbMk) kill(onbMk); onbMk=null; img.style.visibility=''; return; }
+  if(!window.MaskoPlayer){ onbKind=null; return; } // o script ainda está carregando: tenta de novo no "load"
+  const box=document.createElement('div'); box.className='wait'; st.appendChild(box);
+  let h; try{ h=MaskoPlayer.mount(box,{clip:{webm:`img/anim/corujao-${kind}.webm`,hevc:`img/anim/corujao-${kind}.mov`},sound:false}); }catch(e){ box.remove(); return; }
+  const m=box._m={h,box};
+  const ready=()=>{ if(!box.classList.contains('wait')||!box.isConnected) return; box.classList.remove('wait'); img.style.visibility='hidden'; if(onbMk&&onbMk!==m) kill(onbMk); onbMk=m; };
+  h.on('pose',ready); h.on('clip',ready);
+  h.on('error',()=>{ kill(m); if(onbMk===m){ onbMk=null; img.style.visibility=''; } });
+}
+window.addEventListener('load',()=>{ if(onb) onbOwl(ONB_OWL[onb.step]); });
+const ONB_OWL={hi:'oi',name:'pensa',level:'parado',hard:'pensa',goal:'incentiva',making:'pensa',plan:'comemora',adult:'oi'};
+function onbTap(){ onbHop(); playOwl([3,5,8][~~(Math.random()*3)]); }
+function onbHop(){ const o=onbEl('onbOwl'); o.classList.remove('hop'); void o.offsetWidth; o.classList.add('hop'); }
+function onbSay(t){ const e=onbEl('onbSay'); e.textContent=t; e.style.animation='none'; void e.offsetWidth; e.style.animation=''; }
+function onbGo(step){
+  if(!onb) return;
+  onbClear(); onb.step=step;
+  if(document.activeElement) document.activeElement.blur();
+  const i=ONB_STEPS.indexOf(step), body=onbEl('onbBody'), foot=onbEl('onbFoot'), nm=onb.name;
+  onbEl('sOnb').classList.toggle('hi',step==='hi');
+  onbEl('onbFill').style.width=Math.round(i/(ONB_STEPS.length-1)*100)+'%';
+  onbEl('onbBack').style.visibility=(step==='making'||step==='adult')?'hidden':'';
+  onbOwl(ONB_OWL[step]);
+  foot.innerHTML=''; body.scrollTop=0;
+  const opt=(key,v,ic,t,sub)=>`<button class="onb-opt${onb[key]===v?' sel':''}" onclick="onbPick('${key}',${JSON.stringify(v).replace(/"/g,'&quot;')},this)"><i>${ic}</i><span>${t}<small>${sub}</small></span></button>`;
+  const card=(ic,t,sub)=>`<div class="onb-card"><i>${ic}</i><div>${t}<small>${sub}</small></div></div>`;
+  if(step==='hi'){
+    const falas=['Oi! Eu sou o Corujão!','Eu cuido da Floresta dos Números.',`${TOTAL_CRE} criaturas precisam da sua ajuda!`];
+    let k=0; onbSay(falas[0]);
+    const roda=()=>{ onbLater(()=>{ k=(k+1)%falas.length; onbSay(falas[k]); roda(); },3200); }; roda();
+    body.innerHTML=`<div class="onb-h">A tabuada vira aventura</div><div class="onb-p">Poucos minutos por dia, do seu jeito.</div>`;
+    foot.innerHTML=`<button class="btn btn-green" onclick="playOwl(3);onbGo('name')">Começar</button><button class="link-btn" onclick="onbHaveAccount()">Já tenho conta</button>`;
+  } else if(step==='name'){
+    onbSay('Como você se chama?');
+    body.innerHTML=`<input class="inp onb-name" id="onbName" placeholder="Seu nome ou apelido" maxlength="20" autocomplete="off" aria-label="Nome da criança" enterkeyhint="next">
+      <div class="onb-lbl">Escolha seu personagem</div>
+      <div class="onb-avs">${AVATARS.map((a,j)=>`<button class="onb-av${a===selAv?' sel':''}" onclick="onbAv(${j},this)" aria-label="Personagem ${a}">${a}</button>`).join('')}</div>`;
+    foot.innerHTML=`<div class="auth-err" id="onbErr"></div><button class="btn btn-green" onclick="onbNameOk()">Continuar</button>`;
+    const inp=onbEl('onbName'); inp.value=nm;
+    inp.addEventListener('input',()=>{ onb.name=inp.value.trim(); onbEl('onbErr').textContent=''; });
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); onbNameOk(); } });
+  } else if(step==='level'){
+    onbSay(`Oi, ${nm}! Como você está na tabuada?`);
+    body.innerHTML=opt('level','novo','🌱','Estou começando','Sem relógio, no seu tempo')
+      +opt('level','algumas','🌿','Já sei algumas','Sem relógio, para firmar')
+      +opt('level','rapido','⚡','Quero ficar rápido','5 segundos para cada conta');
+  } else if(step==='hard'){
+    onbSay('Qual tabuada é a mais difícil para você?');
+    body.innerHTML=`<div class="onb-nums">${[2,3,4,5,6,7,8,9,10].map(t=>`<button class="onb-num${onb.hard===t?' sel':''}" onclick="onbPick('hard',${t},this)" aria-label="Tabuada do ${t}">${t}</button>`).join('')}</div>`
+      +opt('hard',0,'🤔','Ainda não sei','A gente descobre jogando');
+  } else if(step==='goal'){
+    onbSay('Quantas fases vamos jogar por dia?');
+    body.innerHTML=opt('goal',1,'🙂','1 fase por dia','Para começar leve')
+      +opt('goal',2,'💪','2 fases por dia','Para aprender mais rápido')
+      +opt('goal',3,'🏆','3 fases por dia','Para virar campeão da tabuada');
+  } else if(step==='making'){
+    onbSay('Deixa eu preparar sua aventura…');
+    const l=['Primeira fase escolhida', onb.hard?`Desafio marcado: tabuada do ${onb.hard}`:'Mapa da floresta aberto', `Meta de ${onb.goal} ${onb.goal===1?'fase':'fases'} por dia`];
+    body.innerHTML=l.map(t=>`<div class="onb-chk"><b>✓</b><span>${t}</span></div>`).join('');
+    body.querySelectorAll('.onb-chk').forEach((e,j)=>onbLater(()=>{ e.classList.add('on'); playTick(); },450+j*550));
+    onbLater(()=>onbGo('plan'),2300);
+  } else if(step==='plan'){
+    onbSay(`Tudo pronto, ${nm}!`);
+    const d=onb.level==='rapido'?5:0, cr=CREATURES_ALL[d].c[2], h=onb.hard;
+    body.innerHTML=`<div class="onb-h">Seu plano de aventura</div>`
+      +card('🚀','Comece pela tabuada do 2', d?'5 segundos para cada conta':'Sem relógio, no seu tempo')
+      +card(cr.e,`Primeira criatura: ${esc(cr.n)}`,'Ganhe 3 estrelas para resgatar')
+      +(h?card('🎯',`Seu desafio: tabuada do ${h}`, isTableLocked(h)?`Treine ${PRACTICE_PER_DAY} vezes por dia, de graça`:'Ela está marcada no seu mapa'):'')
+      +card('🔥',`Meta: ${onb.goal} ${onb.goal===1?'fase':'fases'} por dia`,'Jogue todo dia para a chama crescer');
+    foot.innerHTML=`<button class="btn btn-green" onclick="onbCreate()">Continuar</button>`;
+    confetti(); playWin(3);
+  } else if(step==='adult'){
+    onbSay('Agora chame um adulto rapidinho!');
+    const prem=isPremiumUnlocked()?'':card('👑',`Tabuadas ${freeRangeLabel()} grátis`,`As tabuadas ${lockedRangeLabel()} custam ${esc(PRECO_PREMIUM)}, uma vez só. Sem assinatura e sem anúncios.`);
+    body.innerHTML=`<div class="onb-lbl" style="margin-top:0;">PIN dos pais (opcional)</div>
+      <input class="inp onb-name" id="onbPin" type="password" inputmode="numeric" maxlength="4" placeholder="4 números" autocomplete="off" aria-label="PIN dos pais">
+      <div class="rem-note" style="margin-top:.35rem;">Protege o relatório com o progresso de ${esc(nm)}. Dá para criar depois.</div>
+      <div class="onb-card"><i>🔔</i><div>Lembrete diário<small>Um aviso às ${remCfg().t}, só se ainda não jogou</small></div>
+        <label class="toggle-switch"><input type="checkbox" id="onbRem" aria-label="Lembrete diário" onchange="onbRemind(this)"><span class="toggle-slider"></span></label></div>${prem}`;
+    foot.innerHTML=`<div class="auth-err" id="onbErr"></div><button class="btn btn-green" onclick="onbFinish()">Jogar a primeira fase</button>`;
+    renderReminderUI();
+  }
+}
+function onbAv(j,el){ selAv=AVATARS[j]; el.parentNode.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); onbHop(); playTick(); }
+function onbNameOk(){ if(!onb.name){ onbEl('onbErr').textContent='Escreva seu nome ou apelido'; return; } onbGo('level'); }
+// Um toque escolhe e já avança (dá para voltar e trocar)
+function onbPick(key,v,el){
+  if(!onb) return; onb[key]=v; onbClear();
+  onbEl('onbBody').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel')); el.classList.add('sel');
+  onbHop(); playTick();
+  const nx=ONB_STEPS[ONB_STEPS.indexOf(onb.step)+1]; onbLater(()=>onbGo(nx),380);
+}
+function onbRemind(el){ const on=el.checked; el.checked=remCfg().on; toggleReminder(on); }
+// Cria o jogador antes da parte dos adultos: se fecharem o app ali, nada se perde
+async function onbCreate(){
+  if(!onb || onb.busy) return; onb.busy=true;
+  const o=onb; onbClear();
+  await createProfileWith(o.name,'',{goal:o.goal||1,level:o.level,hard:o.hard||0,diff:o.level==='rapido'?5:0}); // abre a Home…
+  onbSkip=false; subject='mult'; onb=o; onb.name=P.name;
+  onbGo('adult'); show('sOnb');                 // …e a parte dos adultos por cima
+}
+async function onbFinish(){
+  const v=onbEl('onbPin').value.trim();
+  if(v && !/^\d{4}$/.test(v)){ onbEl('onbErr').textContent='O PIN tem 4 números (ou deixe em branco)'; return; }
+  if(v) await setPin(P,v);
+  sp(); renderHome(); startGame(2);
+}
 // ── OFENSIVA (dias seguidos), PROTETOR e META DO DIA ─────────
 const STREAK_MILES=[3,7,14,30,50,100];
 const MILE_REW={3:20,7:50,14:80,30:150,50:200,100:300};
@@ -2340,7 +2586,7 @@ const REM_KEY='mm_remind', REM_IDS=[701,702,703,704,705,706,707];
 function remCfg(){ try{ return Object.assign({on:false,t:'18:00'}, JSON.parse(localStorage.getItem(REM_KEY)||'{}')); }catch(e){ return {on:false,t:'18:00'}; } }
 function saveRem(c){ localStorage.setItem(REM_KEY, JSON.stringify(c)); }
 function LN(){ const n=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform(); return n&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications||null; }
-function renderReminderUI(){ const c=remCfg(), tg=document.getElementById('remToggle'), tm=document.getElementById('remTime'); if(tg) tg.checked=c.on; if(tm){ tm.value=c.t; tm.disabled=!c.on; } }
+function renderReminderUI(){ const c=remCfg(), tg=document.getElementById('remToggle'), tm=document.getElementById('remTime'); if(tg) tg.checked=c.on; if(tm){ tm.value=c.t; tm.disabled=!c.on; } const ot=document.getElementById('onbRem'); if(ot) ot.checked=c.on; }
 function toggleReminder(on){
   if(!on){ const c=remCfg(); c.on=false; saveRem(c); cancelReminders(); renderReminderUI(); flash('Lembrete desligado','ok'); return; }
   document.getElementById('remToggle').checked=false; // só liga depois da confirmação do adulto
@@ -2519,12 +2765,15 @@ function renderJourney(){
       } else {
         div.onclick = () => openSpeed(n.t);
       }
+    } else if(P.hard===n.t && !n.boss && isTableLocked(n.t)){
+      div.onclick = () => openPractice(n.t); // o desafio escolhido na abertura pode ser treinado desde já
     } else {
       div.onclick = () => {
         playDuck();
         flash('Complete a fase anterior para desbloquear! 🔒', 'err');
       };
     }
+    if(P.hard===n.t && !n.boss && stars<3) div.classList.add('jfocus');
     canvas.appendChild(div);
   });
 
@@ -2777,7 +3026,7 @@ function endGame(won){
 }
 let afterWin=null;
 function closeWin(){closeModal('mWin');goHome();if(afterWin){const m=afterWin;afterWin=null;modalQueue.push(()=>openModal(m));}nextQueued();}
-function showParentPin(){document.getElementById('pinInput').value='';document.getElementById('pinErr').textContent='';show('sParentPin')}
+function showParentPin(){if(P&&!P.pinHash&&!P.pin){forgotPin();return}document.getElementById('pinInput').value='';document.getElementById('pinErr').textContent='';show('sParentPin')}
 // PIN dos pais guardado como hash (SHA-256), nunca em texto
 async function hashPin(pin){
   try{ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mm-pin:'+pin)); return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join(''); }
@@ -2820,7 +3069,7 @@ function renderDash(){
   renderLeaderboard();
   renderWeeklyChart();
 }
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id!=='sHome')document.querySelectorAll('#sHome img.coru[data-anim]').forEach(coruStop)}
+function show(id){if(id==='sLogin'&&!onbSkip&&!gd().profiles.length){onbStart('hi');return}if(id!=='sOnb')onbLeave();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id!=='sHome')document.querySelectorAll('#sHome img.coru[data-anim]').forEach(coruStop)}
 // ── CORUJÃO ANIMADO (Masko player; os vídeos ficam dentro do app, em img/anim) ──
 // Mostra a imagem parada até o vídeo começar; se algo falhar, a imagem continua.
 function coruAnimate(img){
@@ -3236,7 +3485,8 @@ function showComboPop(n){
   const msgs = {3:'🔥 COMBO!',5:'⚡ INCRÍVEL!',8:'🌟 LENDÁRIO!',10:'👑 PERFEITO!'};
   const lbl = Object.keys(msgs).reverse().find(k=>n>=parseInt(k));
   if(!lbl) return;
-  playCombo(n);
+  const owl = OWL_AT.includes(n);
+  if(owl) playOwl(n,.3); else playCombo(n); // depois do som de acerto
   const div = document.createElement('div');
   div.className = 'combo-pop';
   div.innerHTML = `<div class="combo-pop-num">×${n}</div><div class="combo-pop-lbl">${msgs[lbl]}</div>`;
@@ -3249,6 +3499,7 @@ function showComboPop(n){
     const at = document.getElementById('a0').getBoundingClientRect().top;
     if(at > qb) div.style.top = (((qb + at) / 2 - ar.top) / z) + 'px';
   } catch(e) {}
+  if(owl) owlPeek(div.style.top);
   setTimeout(()=>div.remove(), 1200);
 }
 
@@ -3272,7 +3523,38 @@ function fitApp(){
 window.addEventListener('resize', fitApp);
 fitApp();
 
+// ── CORREÇÃO SEM BUILD NOVO (plugin capacitor-updater, arquivos no site do projeto) ──
+// Publicar: python scripts/publicar_correcao.py "o que mudou". Vale só para a mesma versão da loja (ota/<versão>.json).
+// O app baixa em silêncio os arquivos que mudaram e troca na PRÓXIMA abertura, nunca no meio de uma fase.
+// Se a correção não abrir direito em 10 s, o plugin volta sozinho e ela não é tentada de novo.
+const OTA_URL='https://bicalho743.github.io/Multiplicamente/ota/';
+function otaState(v){ if(v){ localStorage.setItem('mm_ota',JSON.stringify(v)); return v; } try{ return JSON.parse(localStorage.getItem('mm_ota')||'{}'); }catch(e){ return {}; } }
+async function otaStart(){
+  const cu=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorUpdater;
+  if(!cu) return;
+  try{
+    await cu.notifyAppReady(); // "abri direito": sem isto o plugin desfaz a correção
+    const c=await cu.current(), cur=c.bundle.version, nat=String(c.native||''), st=otaState();
+    const ver=document.getElementById('appVer'); if(ver) ver.textContent='Versão '+nat+(/^\d+$/.test(cur)?' · correção '+cur:'');
+    if(st.tried){ if(st.tried!==cur && st.nat===nat) st.bad=st.tried; st.tried=null; otaState(st); }
+    if(st.next && st.nat===nat && st.next.version!==cur && st.next.version!==st.bad){
+      const n=st.next; st.next=null; st.tried=n.version; otaState(st);
+      await cu.set({id:n.id}); return; // recarrega já com a correção (ainda na tela de abertura)
+    }
+    if(/^\d+(\.\d+)+$/.test(nat)) setTimeout(()=>otaCheck(cu,nat,cur).catch(()=>{}), 6000);
+  }catch(e){ console.warn('Correção:', e&&e.message); }
+}
+async function otaCheck(cu,nat,cur){
+  if(!navigator.onLine) return;
+  const r=await fetch(OTA_URL+nat+'.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return; // sem correção para esta versão
+  const m=await r.json(), st=otaState();
+  if(!m.version || m.version===cur || m.version===st.bad || (st.next&&st.nat===nat&&st.next.version===m.version)) return;
+  const b=await cu.download({url:OTA_URL+nat+'.json', version:m.version, manifest:m.files.map(f=>({file_name:f.n,file_hash:f.h,download_url:OTA_URL+'arquivos/'+f.h}))});
+  const s2=otaState(); s2.nat=nat; s2.next={id:b.id,version:m.version}; otaState(s2);
+}
+
 initFirebase();
+otaStart();
 renderReminderUI();
 window.addEventListener('load', ()=>{ setTimeout(initBilling, 1500); setTimeout(scheduleReminders, 2500); });
 </script>
