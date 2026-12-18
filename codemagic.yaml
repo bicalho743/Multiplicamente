@@ -8,7 +8,7 @@
 #   2. Code signing identities: certificado "tamara_distribution" (Apple Distribution, vence 14/12/2027)
 #      e perfil "tamara_multiplicamente_app_store" (App Store, com.solano.multiplicamente, vence 14/12/2027).
 workflows:
-  ios-app-store:
+  ios-app-store: &ios
     name: MultiplicaMente iOS (App Store)
     instance_type: mac_mini_m2
     max_build_duration: 60
@@ -49,6 +49,19 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: false
+
+  # Igual ao ios-app-store, mas cria a versão na App Store e ENVIA PARA REVISÃO (vai ao ar sozinha se aprovada).
+  # Só rode quando o usuário pedir o envio. As novidades vêm do release_notes.json (atualize antes).
+  ios-app-store-revisao:
+    <<: *ios
+    name: MultiplicaMente iOS - ENVIAR PARA REVISÃO
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: true
+        release_type: AFTER_APPROVAL
+        copyright: 2026 Candeia Tec
 
   # Android: gera o .aab assinado e envia ao Google Play (como o "eas submit" dos apps Expo).
   # Antes de rodar, no site do Codemagic:
