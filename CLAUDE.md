@@ -9,7 +9,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Bundle / pacote: `com.solano.multiplicamente`
 - App Store Connect: app id `6833585676`
 - Codemagic: appId `6af482847e217e7e1a698645`
-- Versão atual no código: 1.0.32 (18/12/2026). Na loja: iOS 1.0.31 (no ar desde 16/12); Android 1.0.28 (1.0.31 em análise do Google desde 18/12).
+- Versão atual no código: 1.0.32 (18/12/2026). Na loja: iOS 1.0.31 (no ar desde 16/12); Android 1.0.28 (1.0.32 em análise do Google desde 18/12).
   A versão fica em `ios/App/App.xcodeproj/project.pbxproj` (MARKETING_VERSION) e
   `android/app/build.gradle` (versionName/versionCode); a versão da loja tem que ser igual.
 - Compra dentro do app: "MultiplicaMente Premium" (`premium_unlock`, não consumível).
@@ -79,23 +79,22 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
     carregava porque os arquivos rodavam fora de ordem (`s.async = false`).
   - iOS: build #20 (6b2537e96ab779f54a4373b1) **OK em 18/12**, enviado ao TestFlight; falta testar no iPhone. 
   - **18/12, pedido do Solano: mandar a 1.0.32 para produção nas duas lojas, com as telas novas.**
-  - Android: build #6 (6b253d136ab779f54a437651) gerou o .aab 1.0.32 assinado (está nos Artifacts), mas o envio ao Play falhou:
-    "The caller does not have permission". A `eas-play-submit@play-publisher-514514` TEM acesso ao app no Play (dado em 18/12 às 9h01;
-    às 11h20, com ok do Solano, ganhou também "Liberar apps para as faixas de teste"), mas a API ainda recusa (builds 6b2540ce,
-    6b254166 e 6b25426d). Causa provável: o Google demora (24 h ou mais) para a permissão valer. Agora o `android-play` para cedo e mostra o erro.
-    Caminho manual: Play → Produção → versão 1.0.32 (nome e notas já preenchidos) → soltar o `app-release.aab` do build #6
-    (14 MB, o Claude só envia até 10 MB) → Avançar → Salvar → Visão geral da publicação → enviar tudo (o Solano já autorizou o envio).
+  - Android: **1.0.32 (32) ENVIADA PARA REVISÃO em 18/12 à tarde** (100%, 178 países; publica sozinha se aprovada). O .aab do build #6
+    (6b253d136ab779f54a437651) foi posto à mão no Play. Substituiu a 1.0.31, que estava em análise (análise reiniciada com ok do Solano).
+    O robô `android-play` ainda é recusado ("The caller does not have permission", último teste: build #10, 18/12 à tarde), embora a
+    `eas-play-submit@play-publisher-514514` tenha acesso ao app desde 18/12. Testar de novo a partir de 19/12; se seguir igual, rever a conta.
   - iOS: `ios-app-store-revisao` build 6b253e2e6ab779f54a4376d9 **OK: ENVIADO PARA REVISÃO em 18/12 às 11h14** ("Aguardando revisão"; publica sozinho se aprovado).
-- **Play, mudanças SALVAS e NÃO enviadas (vão junto com a 1.0.32; reiniciar a análise da 1.0.31 já foi autorizado):** pausar a faixa
-  Santa_Marcelina e as 6 telas novas (mul-v2, as mesmas do telefone) em tablet 7", tablet 10", computador e Android XR.
-- **App Store:** iPhone já mostra as 6 telas novas; **iPad ainda mostra as 8 antigas**. Trocar exige o login da Tâmara no App Store
-  Connect (sessão expirada). As 6 do iPad já estão prontas em `marketing/2026-12-telas-loja/ipad-2064x2752/` (script `gerar_ipad.py`).
+- **Play, enviadas junto com a 1.0.32:** pausar a faixa Santa_Marcelina e as 6 telas novas (mul-v2) em tablet 7", tablet 10",
+  computador e Android XR.
+- **App Store:** iPhone já mostra as 6 telas novas; **iPad ainda mostra as 8 antigas**. Conferido em 18/12 com a conta da Tâmara: com a versão
+  "Aguardando revisão" a Apple não mostra botão para trocar as capturas. Trocar só na próxima versão, ou tirando a 1.0.32 da revisão (perde o lugar
+  na fila; só com ok do Solano). As 6 do iPad estão em `marketing/2026-12-telas-loja/ipad-2064x2752/` (script `gerar_ipad.py`).
 - **Masko:** 2 animações novas, "oi" e "pensa" (US$ 2,50). Saldo: US$ 1,00 (não paga outra animação, que custa US$ 1,25).
 - **Conta do Play mudou:** em 16/12 os apps foram transferidos de "Candeia Tecs" (solanobicalho) para **"Candeia Tec"**,
   id 6615811645453848415, login da Tâmara (Chrome deviceId 05ebe01d-2c81-4672-a3eb-1685f696f8a8). A conta antiga está vazia.
   "Status da política" da conta nova: nenhum problema; sem aviso de pagamento na página inicial nem nas notificações
   (não abri o perfil de pagamentos). A conta de serviço `eas-play-submit@play-publisher-514514` está ativa na conta nova.
-- **Android 1.0.31 ENVIADO PARA REVISÃO em 18/12** (100%, mesmos países): "Alterações em análise". Publica sozinho se aprovado.
+- **Android 1.0.31** foi enviado para revisão em 18/12 e substituído pela 1.0.32 no mesmo dia.
   A descrição "2 e 3 grátis" já está no ar e as 6 telas novas de telefone já estão na ficha (publicação de 15/12).
 - **Aviso em aberto:** "O app precisa usar Billing 8.0.0 ou mais recente". Causa provável: a faixa Santa_Marcelina com a 1.0.17.
   Conferir se some depois que a pausa dela for enviada.
