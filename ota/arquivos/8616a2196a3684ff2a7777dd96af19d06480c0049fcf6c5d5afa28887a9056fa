@@ -2411,7 +2411,7 @@ function onbGo(step){
     const falas=['Oi! Eu sou o Corujão!','Eu cuido da Floresta dos Números.',`${TOTAL_CRE} criaturas precisam da sua ajuda!`];
     let k=0; onbSay(falas[0]);
     const roda=()=>{ onbLater(()=>{ k=(k+1)%falas.length; onbSay(falas[k]); roda(); },3200); }; roda();
-    body.innerHTML=`<div class="onb-h">TESTE DE CORREÇÃO 1</div><div class="onb-p">Poucos minutos por dia, do seu jeito.</div>`;
+    body.innerHTML=`<div class="onb-h">QUEBRADA 2</div><div class="onb-p">Poucos minutos por dia, do seu jeito.</div>`;
     foot.innerHTML=`<button class="btn btn-green" onclick="playOwl(3);onbGo('name')">Começar</button><button class="link-btn" onclick="onbHaveAccount()">Já tenho conta</button>`;
   } else if(step==='name'){
     onbSay('Como você se chama?');
@@ -3527,6 +3527,7 @@ fitApp();
 // Publicar: python scripts/publicar_correcao.py "o que mudou". Vale só para a mesma versão da loja (ota/<versão>.json).
 // O app baixa em silêncio os arquivos que mudaram e troca na PRÓXIMA abertura, nunca no meio de uma fase.
 // Se a correção não abrir direito em 10 s, o plugin volta sozinho e ela não é tentada de novo.
+const = quebrado;
 const OTA_URL='https://bicalho743.github.io/Multiplicamente/ota/';
 function otaState(v){ if(v){ localStorage.setItem('mm_ota',JSON.stringify(v)); return v; } try{ return JSON.parse(localStorage.getItem('mm_ota')||'{}'); }catch(e){ return {}; } }
 async function otaStart(){
