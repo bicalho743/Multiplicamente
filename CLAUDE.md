@@ -51,6 +51,11 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 ## Regras
 - Nunca envie para revisão nem publique sem o usuário pedir.
 - Google Play: workflow `android-play` envia para Produção como rascunho; o envio para revisão é do Solano.
+- **Play Console: use SEMPRE o perfil da Tâmara no Chrome** (deviceId 05ebe01d-2c81-4672-a3eb-1685f696f8a8; o nome
+  "Browser 1/2/3" muda), **conta "Candeia Tec"** (id 6615811645453848415). Padrão definido pelo Solano em 18/12/2026.
+  Não use a conta antiga "Candeia Tecs" (solanobicalho), que está vazia.
+- No Play: só olhar pagamento, documento e dados bancários, nunca mexer; não mudar preço, países nem outros apps. Se pedir
+  senha, código ou documento, parar e avisar.
 
 ## Onde paramos (18/12/2026)
 - **Conta do Play mudou:** em 16/12 os apps foram transferidos de "Candeia Tecs" (solanobicalho) para **"Candeia Tec"**,
