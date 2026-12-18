@@ -16,7 +16,10 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Política de privacidade: https://bicalho743.github.io/Multiplicamente/privacidade.html (GitHub Pages)
 
 ## Workflows do Codemagic (`codemagic.yaml`)
-- `ios-app-store`: compila o .ipa assinado e envia ao TestFlight. O número do build vem de `$BUILD_NUMBER`.
+- `ios-app-store`: compila o .ipa assinado e envia ao TestFlight. O número do build vem de `$PROJECT_BUILD_NUMBER`
+  (conta todos os fluxos; `$BUILD_NUMBER` recomeça do 1 em cada fluxo).
+- `ios-app-store-revisao`: igual ao de cima e ainda cria a versão na App Store e ENVIA PARA REVISÃO (publica sozinho se aprovado).
+  Notas da versão em `release_notes.json`. Só rodar quando o Solano pedir.
 - `asc-preparar-revisao`: roda `scripts/asc_preparar_revisao.py`, que preenche no App Store Connect a URL de
   privacidade, os direitos de conteúdo, a categoria, a compilação, o copyright e o contato da revisão, e
   imprime no fim o que ainda falta. Passe `REVIEW_CONTACT_PHONE` nas variables ao disparar. Não envia para revisão.
@@ -74,11 +77,16 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   - Pio do Corujão (`playOwl`, som gerado no aparelho) e ele aparece de lado com 3, 5, 8 e 10 acertos seguidos.
   - Corrigido: em celular lento o Corujão sumia ou parava (`coruWhenPlaying`, `coruAviso`), e o Firebase às vezes não
     carregava porque os arquivos rodavam fora de ordem (`s.async = false`).
-  - iOS: build #20 (6b2537e96ab779f54a4373b1) **OK em 18/12**, enviado ao TestFlight; falta testar no iPhone. Falta criar a versão 1.0.32 no App Store Connect.
-  - Android: **não compilada de propósito**. Rodar `android-play` só depois que a 1.0.31 sair da análise.
-- **Play, 5 mudanças SALVAS e NÃO enviadas:** pausar a faixa Santa_Marcelina e telas novas de tablet 7", tablet 10",
-  computador e Android XR. Ao enviar, o Play avisa que cancela e reinicia a análise da 1.0.31 (em análise desde 18/12);
-  por isso foi cancelado. Enviar depois da aprovação, ou antes se o Solano aceitar reiniciar.
+  - iOS: build #20 (6b2537e96ab779f54a4373b1) **OK em 18/12**, enviado ao TestFlight; falta testar no iPhone. 
+  - **18/12, pedido do Solano: mandar a 1.0.32 para produção nas duas lojas, com as telas novas.**
+  - Android: build #6 (6b253d136ab779f54a437651) gerou o .aab 1.0.32 assinado (está nos Artifacts), mas o envio ao Play falhou:
+    "The caller does not have permission". Causa: na transferência de conta (16/12) a `eas-play-submit@play-publisher-514514` ficou
+    sem nenhum app em "Permissões do app". Falta o Solano autorizar dar a ela acesso só ao MultiplicaMente e rodar `android-play` de novo.
+  - iOS: `ios-app-store-revisao` build 6b253e2e6ab779f54a4376d9 **OK: ENVIADO PARA REVISÃO em 18/12 às 11h14** ("Aguardando revisão"; publica sozinho se aprovado).
+- **Play, mudanças SALVAS e NÃO enviadas (vão junto com a 1.0.32; reiniciar a análise da 1.0.31 já foi autorizado):** pausar a faixa
+  Santa_Marcelina e as 6 telas novas (mul-v2, as mesmas do telefone) em tablet 7", tablet 10", computador e Android XR.
+- **App Store:** iPhone já mostra as 6 telas novas; **iPad ainda mostra as 8 antigas**. Trocar exige o login da Tâmara no App Store
+  Connect (sessão expirada). As 6 do iPad já estão prontas em `marketing/2026-12-telas-loja/ipad-2064x2752/` (script `gerar_ipad.py`).
 - **Masko:** 2 animações novas, "oi" e "pensa" (US$ 2,50). Saldo: US$ 1,00 (não paga outra animação, que custa US$ 1,25).
 - **Conta do Play mudou:** em 16/12 os apps foram transferidos de "Candeia Tecs" (solanobicalho) para **"Candeia Tec"**,
   id 6615811645453848415, login da Tâmara (Chrome deviceId 05ebe01d-2c81-4672-a3eb-1685f696f8a8). A conta antiga está vazia.
