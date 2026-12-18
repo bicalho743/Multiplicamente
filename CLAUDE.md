@@ -74,7 +74,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   - Pio do Corujão (`playOwl`, som gerado no aparelho) e ele aparece de lado com 3, 5, 8 e 10 acertos seguidos.
   - Corrigido: em celular lento o Corujão sumia ou parava (`coruWhenPlaying`, `coruAviso`), e o Firebase às vezes não
     carregava porque os arquivos rodavam fora de ordem (`s.async = false`).
-  - iOS: build disparado no Codemagic em 18/12 (#20, 6b2537e96ab779f54a4373b1). Falta criar a versão 1.0.32 no App Store Connect.
+  - iOS: build #20 (6b2537e96ab779f54a4373b1) **OK em 18/12**, enviado ao TestFlight; falta testar no iPhone. Falta criar a versão 1.0.32 no App Store Connect.
   - Android: **não compilada de propósito**. Rodar `android-play` só depois que a 1.0.31 sair da análise.
 - **Play, 5 mudanças SALVAS e NÃO enviadas:** pausar a faixa Santa_Marcelina e telas novas de tablet 7", tablet 10",
   computador e Android XR. Ao enviar, o Play avisa que cancela e reinicia a análise da 1.0.31 (em análise desde 18/12);
