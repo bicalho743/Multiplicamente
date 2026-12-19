@@ -22,6 +22,12 @@ done
 xcrun simctl io "$UDID" screenshot "$OUT/$NOME.png"
 xcrun simctl spawn "$UDID" log show --last 1m --style compact --predicate 'process == "App"' > "$OUT/$NOME.log" 2>&1
 find ~/Library/Logs/DiagnosticReports -name "App*.ips" -newer /tmp/antes-$NOME -exec cp {} "$OUT/$NOME.ips" \;
-grep -iE "UIScene|assert|fatal|Terminating" "$OUT/$NOME.log" | head -8
-if xcrun simctl spawn "$UDID" launchctl list | grep -q "$ID"; then echo "RESULTADO $NOME: ABRIU e continua aberto"; exit 0; fi
-echo "RESULTADO $NOME: FECHOU SOZINHO (não abre)"; exit 1
+if ! xcrun simctl spawn "$UDID" launchctl list | grep -q "$ID"; then
+  grep -hoE '"[^"]*UIScene[^"]*"' "$OUT/$NOME.ips" 2>/dev/null | head -3
+  echo "RESULTADO $NOME: FECHOU SOZINHO (não abre)"; exit 1
+fi
+# Aberto, mas com a tela em branco, também reprova
+swift "$(dirname "$0")/ler_tela.swift" "$OUT/$NOME.png" > "$OUT/$NOME-tela.txt" || { echo "Não consegui ler a tela"; exit 3; }
+echo "TELA: $(tr '\n' '/' < "$OUT/$NOME-tela.txt")"
+if [ "$(grep -cE '[[:alpha:]]{3,}' "$OUT/$NOME-tela.txt")" -lt 2 ]; then echo "RESULTADO $NOME: ABRIU COM A TELA EM BRANCO"; exit 1; fi
+echo "RESULTADO $NOME: ABRIU, com conteúdo na tela"

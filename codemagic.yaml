@@ -71,7 +71,7 @@ workflows:
     max_build_duration: 45
     environment:
       vars:
-        COMPARAR_COM: d060a26   # 1.0.32 publicada em 19/12 (não abria no iOS 27)
+        COMPARAR_COM: ""   # ex.: d060a26 (1.0.32, que não abria no iOS 27)
       node: 22
       xcode: latest
     triggering:
