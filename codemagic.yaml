@@ -71,7 +71,7 @@ workflows:
     max_build_duration: 45
     environment:
       vars:
-        COMPARAR_COM: ""   # ex.: d060a26 (1.0.32, que não abria no iOS 27)
+        COMPARAR_COM: nao   # ou um commit, ex.: d060a26 (1.0.32, que não abria no iOS 27)
       node: 22
       xcode: latest
     triggering:
@@ -96,7 +96,7 @@ workflows:
       - name: Versão antiga, para comparar
         ignore_failure: true
         script: |
-          [ -z "$COMPARAR_COM" ] && exit 0
+          [ "$COMPARAR_COM" = nao ] && exit 0
           git fetch -q --unshallow 2>/dev/null || git fetch -q origin "$COMPARAR_COM"
           git worktree add -q /tmp/antigo "$COMPARAR_COM"
           bash scripts/testar_abertura_ios.sh /tmp/antigo antiga "$UDID"
