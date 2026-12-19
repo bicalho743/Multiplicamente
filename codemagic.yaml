@@ -82,9 +82,9 @@ workflows:
           xcodebuild -version
           xcrun simctl list runtimes
           UDID=$(xcrun simctl list devices available -j | python3 -c "
-          import json,sys
+          import json,re,sys
           d=json.load(sys.stdin)['devices']
-          r=[k for k in d if 'iOS' in k and any(x['name'].startswith('iPhone') for x in d[k])]
+          r=[k for k in d if re.search(r'iOS-[0-9-]+$',k) and any(x['name'].startswith('iPhone') for x in d[k])]
           k=max(r,key=lambda k:[int(n) for n in k.split('iOS-')[1].split('-')])
           x=next(x for x in d[k] if x['name'].startswith('iPhone'))
           print(k,x['name'],file=sys.stderr); print(x['udid'])")

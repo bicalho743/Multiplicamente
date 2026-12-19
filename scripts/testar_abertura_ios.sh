@@ -14,7 +14,11 @@ xcrun simctl uninstall "$UDID" $ID 2>/dev/null
 xcrun simctl install "$UDID" "$APP" || exit 2
 touch /tmp/antes-$NOME
 xcrun simctl launch "$UDID" $ID
-sleep 25   # passa do limite de 20 s do appReadyTimeout
+# Vigia por 25 s (passa do limite de 20 s do appReadyTimeout); para antes se o app fechar
+for _ in $(seq 25); do
+  xcrun simctl spawn "$UDID" launchctl list | grep -q "$ID" || break
+  sleep 1
+done
 xcrun simctl io "$UDID" screenshot "$OUT/$NOME.png"
 xcrun simctl spawn "$UDID" log show --last 1m --style compact --predicate 'process == "App"' > "$OUT/$NOME.log" 2>&1
 find ~/Library/Logs/DiagnosticReports -name "App*.ips" -newer /tmp/antes-$NOME -exec cp {} "$OUT/$NOME.ips" \;
