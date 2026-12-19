@@ -74,7 +74,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - **URGENTE, iPhone: a 1.0.32 que está na loja NÃO ABRE no iOS 27** (o Solano viu no iPhone dele). Causa: o Codemagic compila com o Xcode 27.2
   e, com ele, a Apple exige o ciclo de vida `UIScene`; o projeto não tinha. Comprovado no simulador iOS 27.2 (build 6b263cad6ab779f54a43d862):
   a 1.0.32 fecha sozinha, a corrigida abre. A 1.0.31 foi feita com o mesmo Xcode e deve ter o mesmo defeito. Não dá para corrigir por `ota/`.
-- **Correção = iOS 1.0.33** (pronta na main; teste 6b2640e66ab779f54a43d9c1 OK; **falta compilar e enviar para revisão, só com ok do Solano**): `SceneDelegate.swift`, `UIApplicationSceneManifest` no Info.plist e Capacitor 8.7.1.
+- **Correção = iOS 1.0.33** (pronta na main; teste 6b2640e66ab779f54a43d9c1 OK; **ENVIADA PARA REVISÃO em 19/12**, com ok do Solano, build 6b2647b26ab779f54a43dbc1; "Aguardando revisão", publica sozinha se aprovada; a Apple aceitou a **revisão urgente**. Se recusar, o reenvio volta sozinho para a fila urgente. Depois de publicada: testar no iPhone do Solano a abertura, a compra e os lembretes): `SceneDelegate.swift`, `UIApplicationSceneManifest` no Info.plist e Capacitor 8.7.1.
   A janela é criada com `MainViewController` (é ela que registra compra e avaliação): não troque por `CAPBridgeViewController`.
 - **Antes de mandar o iPhone para a loja, rode o fluxo `ios-testar-abertura`** (abre o app no iPhone virtual e lê a tela; não envia nada).
 - O Android segue na 1.0.32; o próximo build dele já leva o Capacitor 8.7.1 (testar antes).
@@ -82,7 +82,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   **grátis (R$ 0,00) nos 175 países** em 19/12, efeito imediato. Premium (`premium_unlock`) não foi alterado. A página pública pode levar horas
   para atualizar: conferir em https://itunes.apple.com/lookup?id=6833585676&country=br (logo depois da mudança ainda dizia 9.90).
 - Vendas na conta da Tâmara de 18/11 a 17/12: nenhuma unidade do MultiplicaMente. Não dá para ver 18 e 19/12 nem vendas na conta Apple antiga.
-- **iOS 1.0.32 aprovada** ("Pronto para distribuição"). Telas novas do iPad: só na próxima versão.
+- **iOS 1.0.32 aprovada** ("Pronto para distribuição"). As 6 telas novas do iPad entraram na 1.0.33.
 - **Play conferido em 19/12:** 1.0.32 ainda em análise, sem problema apontado na revisão; loja pública na 1.0.28, download grátis.
 - **Aviso novo do Play na 1.0.32, prazo fev/2027:** "A otimização de código DEX está abaixo do nosso limite" (ofuscação 1%, mínimo 25%).
   Não barra a versão atual. Corrigir na próxima (ligar a otimização R8 no build de release e testar compra, avisos e Firebase).
