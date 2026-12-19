@@ -71,6 +71,13 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   senha, código ou documento, parar e avisar.
 
 ## Onde paramos (19/12/2026)
+- **URGENTE, iPhone: a 1.0.32 que está na loja NÃO ABRE no iOS 27** (o Solano viu no iPhone dele). Causa: o Codemagic compila com o Xcode 27.2
+  e, com ele, a Apple exige o ciclo de vida `UIScene`; o projeto não tinha. Comprovado no simulador iOS 27.2 (build 6b263cad6ab779f54a43d862):
+  a 1.0.32 fecha sozinha, a corrigida abre. A 1.0.31 foi feita com o mesmo Xcode e deve ter o mesmo defeito. Não dá para corrigir por `ota/`.
+- **Correção = iOS 1.0.33** (branch `correcao-abertura-ios27`): `SceneDelegate.swift`, `UIApplicationSceneManifest` no Info.plist e Capacitor 8.7.1.
+  A janela é criada com `MainViewController` (é ela que registra compra e avaliação): não troque por `CAPBridgeViewController`.
+- **Antes de mandar o iPhone para a loja, rode o fluxo `ios-testar-abertura`** (abre o app no iPhone virtual e lê a tela; não envia nada).
+- O Android segue na 1.0.32; o próximo build dele já leva o Capacitor 8.7.1 (testar antes).
 - **App Store: o app estava à venda por R$ 9,90** (download pago, além do Premium de R$ 9,99). Com ok do Solano, o preço do app mudou para
   **grátis (R$ 0,00) nos 175 países** em 19/12, efeito imediato. Premium (`premium_unlock`) não foi alterado. A página pública pode levar horas
   para atualizar: conferir em https://itunes.apple.com/lookup?id=6833585676&country=br (logo depois da mudança ainda dizia 9.90).

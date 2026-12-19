@@ -89,7 +89,7 @@ workflows:
           x=next(x for x in d[k] if x['name'].startswith('iPhone'))
           print(k,x['name'],file=sys.stderr); print(x['udid'])")
           echo "UDID=$UDID" >> $CM_ENV
-          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID"
+          xcrun simctl boot "$UDID"
       - name: Versão deste código (tem que abrir)
         script: bash scripts/testar_abertura_ios.sh "$PWD" atual "$UDID"
       # COMPARAR_COM (acima): repete o teste em um código antigo (só informa, não reprova)
