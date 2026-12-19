@@ -76,6 +76,9 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   para atualizar: conferir em https://itunes.apple.com/lookup?id=6833585676&country=br (logo depois da mudança ainda dizia 9.90).
 - Vendas na conta da Tâmara de 18/11 a 17/12: nenhuma unidade do MultiplicaMente. Não dá para ver 18 e 19/12 nem vendas na conta Apple antiga.
 - **iOS 1.0.32 aprovada** ("Pronto para distribuição"). Telas novas do iPad: só na próxima versão.
+- **Play conferido em 19/12:** 1.0.32 ainda em análise, sem problema apontado na revisão; loja pública na 1.0.28, download grátis.
+- **Aviso novo do Play na 1.0.32, prazo fev/2027:** "A otimização de código DEX está abaixo do nosso limite" (ofuscação 1%, mínimo 25%).
+  Não barra a versão atual. Corrigir na próxima (ligar a otimização R8 no build de release e testar compra, avisos e Firebase).
 
 ## Onde paramos (18/12/2026)
 - **Versão 1.0.32 (código pronto e no GitHub):**
