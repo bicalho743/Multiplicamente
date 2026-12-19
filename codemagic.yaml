@@ -64,6 +64,43 @@ workflows:
         release_type: AFTER_APPROVAL
         copyright: 2026 Candeia Tec
 
+  # Teste de abertura no iPhone virtual (iOS mais novo). Não assina, não envia nada. Rodar ANTES de mandar para a loja.
+  ios-testar-abertura:
+    name: MultiplicaMente iOS - testar se abre
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      node: 22
+      xcode: latest
+    triggering:
+      events: []
+    scripts:
+      - name: Ligar o iPhone virtual
+        script: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          r=[k for k in d if 'iOS' in k and any(x['name'].startswith('iPhone') for x in d[k])]
+          k=max(r,key=lambda k:[int(n) for n in k.split('iOS-')[1].split('-')])
+          x=next(x for x in d[k] if x['name'].startswith('iPhone'))
+          print(k,x['name'],file=sys.stderr); print(x['udid'])")
+          echo "UDID=$UDID" >> $CM_ENV
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID"
+      - name: Versão deste código (tem que abrir)
+        script: bash scripts/testar_abertura_ios.sh "$PWD" atual "$UDID"
+      # Passe COMPARAR_COM=<commit> para repetir o teste em um código antigo (só informa, não reprova)
+      - name: Versão antiga, para comparar
+        ignore_failure: true
+        script: |
+          [ -z "$COMPARAR_COM" ] && exit 0
+          git fetch -q --unshallow 2>/dev/null || git fetch -q origin "$COMPARAR_COM"
+          git worktree add -q /tmp/antigo "$COMPARAR_COM"
+          bash scripts/testar_abertura_ios.sh /tmp/antigo antiga "$UDID"
+    artifacts:
+      - teste-ios/*
+
   # Android: gera o .aab assinado e envia ao Google Play (como o "eas submit" dos apps Expo).
   # Antes de rodar, no site do Codemagic:
   #   1. Settings → Code signing identities → Android keystores: enviar a chave de upload
