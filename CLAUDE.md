@@ -9,7 +9,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Bundle / pacote: `com.solano.multiplicamente`
 - App Store Connect: app id `6833585676`
 - Codemagic: appId `6af482847e217e7e1a698645`
-- Versão atual no código: 1.0.32 (18/12/2026). Na loja: iOS 1.0.31 (no ar desde 16/12); Android 1.0.28 (1.0.32 em análise do Google desde 18/12).
+- Versão atual no código: 1.0.32 (18/12/2026). Na loja: iOS 1.0.32 (aprovada, no ar em 19/12); Android 1.0.28 (1.0.32 em análise do Google desde 18/12).
   A versão fica em `ios/App/App.xcodeproj/project.pbxproj` (MARKETING_VERSION) e
   `android/app/build.gradle` (versionName/versionCode); a versão da loja tem que ser igual.
 - Compra dentro do app: "MultiplicaMente Premium" (`premium_unlock`, não consumível).
@@ -69,6 +69,13 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
   Não use a conta antiga "Candeia Tecs" (solanobicalho), que está vazia.
 - No Play: só olhar pagamento, documento e dados bancários, nunca mexer; não mudar preço, países nem outros apps. Se pedir
   senha, código ou documento, parar e avisar.
+
+## Onde paramos (19/12/2026)
+- **App Store: o app estava à venda por R$ 9,90** (download pago, além do Premium de R$ 9,99). Com ok do Solano, o preço do app mudou para
+  **grátis (R$ 0,00) nos 175 países** em 19/12, efeito imediato. Premium (`premium_unlock`) não foi alterado. A página pública pode levar horas
+  para atualizar: conferir em https://itunes.apple.com/lookup?id=6833585676&country=br (logo depois da mudança ainda dizia 9.90).
+- Vendas na conta da Tâmara de 18/11 a 17/12: nenhuma unidade do MultiplicaMente. Não dá para ver 18 e 19/12 nem vendas na conta Apple antiga.
+- **iOS 1.0.32 aprovada** ("Pronto para distribuição"). Telas novas do iPad: só na próxima versão.
 
 ## Onde paramos (18/12/2026)
 - **Versão 1.0.32 (código pronto e no GitHub):**
