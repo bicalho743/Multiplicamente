@@ -70,6 +70,8 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 45
     environment:
+      vars:
+        COMPARAR_COM: d060a26   # 1.0.32 publicada em 19/12 (não abria no iOS 27)
       node: 22
       xcode: latest
     triggering:
@@ -90,7 +92,7 @@ workflows:
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID"
       - name: Versão deste código (tem que abrir)
         script: bash scripts/testar_abertura_ios.sh "$PWD" atual "$UDID"
-      # Passe COMPARAR_COM=<commit> para repetir o teste em um código antigo (só informa, não reprova)
+      # COMPARAR_COM (acima): repete o teste em um código antigo (só informa, não reprova)
       - name: Versão antiga, para comparar
         ignore_failure: true
         script: |
