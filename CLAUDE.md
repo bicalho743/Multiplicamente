@@ -9,7 +9,7 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - Bundle / pacote: `com.solano.multiplicamente`
 - App Store Connect: app id `6833585676`
 - Codemagic: appId `6af482847e217e7e1a698645`
-- Versão atual no código: iOS 1.0.33, Android 1.0.32 (19/12/2026). Na loja: iOS 1.0.32 (aprovada, no ar em 19/12); Android 1.0.28 (1.0.32 em análise do Google desde 18/12).
+- Versão atual no código: iOS 1.0.33, Android 1.0.32 (19/12/2026). Na loja: iOS 1.0.33 (no ar desde 19/12); Android 1.0.28 (1.0.32 em análise do Google desde 18/12).
   A versão fica em `ios/App/App.xcodeproj/project.pbxproj` (MARKETING_VERSION) e
   `android/app/build.gradle` (versionName/versionCode); a versão da loja tem que ser igual.
 - Compra dentro do app: "MultiplicaMente Premium" (`premium_unlock`, não consumível).
@@ -70,8 +70,15 @@ App de tabuada para crianças. Responda em português, passo a passo e sem jarg�
 - No Play: só olhar pagamento, documento e dados bancários, nunca mexer; não mudar preço, países nem outros apps. Se pedir
   senha, código ou documento, parar e avisar.
 
+## Onde paramos (20/12/2026)
+- **iOS 1.0.33 APROVADA e no ar** desde 19/12 às 17h11 (Brasília), download grátis. Falta o Solano atualizar e testar no iPhone: abertura, tela do Premium
+  com preço e lembrete diário.
+- **Android 1.0.32 ainda em análise** (conferido em 20/12, sem problema apontado); loja pública na 1.0.28.
+- **Play, aviso de 19/12 na conta Candeia Tec:** "Há um problema urgente com sua conta para pagamentos". É o pedido de **informações fiscais** no
+  Perfil para pagamentos, para liberar o próximo repasse. Só o Solano/Tâmara preenchem; o Claude não mexe.
+
 ## Onde paramos (19/12/2026)
-- **URGENTE, iPhone: a 1.0.32 que está na loja NÃO ABRE no iOS 27** (o Solano viu no iPhone dele). Causa: o Codemagic compila com o Xcode 27.2
+- **(RESOLVIDO na 1.0.33, no ar desde 19/12) iPhone: a 1.0.32 NÃO ABRE no iOS 27** (o Solano viu no iPhone dele). Causa: o Codemagic compila com o Xcode 27.2
   e, com ele, a Apple exige o ciclo de vida `UIScene`; o projeto não tinha. Comprovado no simulador iOS 27.2 (build 6b263cad6ab779f54a43d862):
   a 1.0.32 fecha sozinha, a corrigida abre. A 1.0.31 foi feita com o mesmo Xcode e deve ter o mesmo defeito. Não dá para corrigir por `ota/`.
 - **Correção = iOS 1.0.33** (pronta na main; teste 6b2640e66ab779f54a43d9c1 OK; **ENVIADA PARA REVISÃO em 19/12**, com ok do Solano, build 6b2647b26ab779f54a43dbc1; "Aguardando revisão", publica sozinha se aprovada; a Apple aceitou a **revisão urgente**. Se recusar, o reenvio volta sozinho para a fila urgente. Depois de publicada: testar no iPhone do Solano a abertura, a compra e os lembretes): `SceneDelegate.swift`, `UIApplicationSceneManifest` no Info.plist e Capacitor 8.7.1.
